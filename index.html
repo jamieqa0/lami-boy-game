@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>라미네이트 남친 게임</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="screen-start">
+
+  <!-- 시작 화면 -->
+  <section id="screen-start">
+    <div class="character-wrap">
+      <!-- SVG will go here in Task 3 — placeholder for now -->
+      <div class="character-placeholder">😤</div>
+    </div>
+    <p class="intro-text">남자친구가 라미네이트를 했대...<br>어느 이빨인지는 모르지만<br>엿이나 한번 먹여볼까?</p>
+    <button id="btn-start">엿 드시겠어요?</button>
+  </section>
+
+  <!-- 게임 화면 -->
+  <section id="screen-game">
+    <div class="hud">
+      <span class="chance" data-index="0">🍬</span>
+      <span class="chance" data-index="1">🍬</span>
+      <span class="chance" data-index="2">🍬</span>
+    </div>
+    <div class="character-wrap">
+      <div class="character-placeholder">😤</div>
+    </div>
+    <div id="tooth-grid"></div>
+  </section>
+
+  <!-- 성공 화면 -->
+  <section id="screen-success">
+    <div class="character-wrap">
+      <div class="character-placeholder">😏</div>
+    </div>
+    <p id="success-text" class="result-text"></p>
+    <button class="btn-replay">다시 하기</button>
+  </section>
+
+  <!-- 실패 화면 -->
+  <section id="screen-fail">
+    <div class="character-wrap">
+      <div class="character-placeholder">😡</div>
+    </div>
+    <p id="fail-text" class="result-text"></p>
+    <button class="btn-replay">다시 하기</button>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
