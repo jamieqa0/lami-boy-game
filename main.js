@@ -146,7 +146,7 @@ function onToothClick(index) {
 
 // ── Replay ──
 document.querySelectorAll('.btn-replay').forEach(btn => {
-  btn.addEventListener('click', () => showScreen('start'));
+  btn.addEventListener('click', () => { setCharacterState(null); showScreen('start'); });
 });
 
 // ── Animation Helpers ──
