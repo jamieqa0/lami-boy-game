@@ -59,3 +59,92 @@ function buildTeethGrid() {
 
 // Initialize on load
 document.addEventListener('DOMContentLoaded', buildTeethGrid);
+
+// ── Screen Switching ──
+function showScreen(name) {
+  document.body.className = `screen-${name}`;
+}
+
+// ── Character State ──
+function setCharacterState(stateName) {
+  document.querySelectorAll('.character').forEach(el => {
+    el.className = stateName ? `character state-${stateName}` : 'character';
+  });
+}
+
+// ── HUD Update ──
+function updateHud() {
+  document.querySelectorAll('.chance').forEach((el, i) => {
+    el.classList.toggle('used', i >= state.clicksLeft);
+  });
+}
+
+// ── Random text helper ──
+function randomFrom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// ── Start Game ──
+function startGame() {
+  state.laminateIndex = Math.floor(Math.random() * 28);
+  state.clicksLeft = 3;
+  state.clickedTeeth = new Set();
+  state.locked = false;
+  setCharacterState(null);
+  updateHud();
+  buildTeethGrid();
+  showScreen('game');
+}
+
+// ── Wire start button ──
+document.getElementById('btn-start').addEventListener('click', startGame);
+
+// ── Tooth Click Handler ──
+function onToothClick(index) {
+  if (state.locked) return;
+  if (state.clickedTeeth.has(index)) return;
+
+  state.locked = true;
+  state.clickedTeeth.add(index);
+
+  const btn = document.querySelector(`.tooth[data-index="${index}"]`);
+
+  if (index === state.laminateIndex) {
+    // ── FAIL PATH ──
+    btn.classList.add('laminate-fail');
+    setCharacterState('angry');
+    flashScreen();
+    setTimeout(() => {
+      document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
+      showScreen('fail');
+      state.locked = false;
+    }, 700);
+  } else {
+    // ── SAFE PATH ──
+    btn.classList.add('clicked');
+    state.clicksLeft -= 1;
+    updateHud();
+
+    const isLastClick = state.clicksLeft === 0;
+    if (isLastClick) {
+      setCharacterState('smirk');
+      setTimeout(() => {
+        document.getElementById('success-text').textContent = randomFrom(SUCCESS_TEXTS);
+        showScreen('success');
+        state.locked = false;
+      }, 400);
+    } else {
+      setCharacterState('chewing');
+      shakeBtn(btn);
+      setTimeout(() => {
+        setCharacterState(null);
+        state.locked = false;
+      }, 600);
+    }
+  }
+}
+
+// ── Replay ──
+document.querySelectorAll('.btn-replay').forEach(btn => {
+  btn.addEventListener('click', () => showScreen('start'));
+});
