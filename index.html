@@ -11,8 +11,62 @@
   <!-- 시작 화면 -->
   <section id="screen-start">
     <div class="character-wrap">
-      <!-- SVG will go here in Task 3 — placeholder for now -->
-      <div class="character-placeholder">😤</div>
+      <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
+  <!-- 얼굴 베이스 -->
+  <circle cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
+
+  <!-- 눈썹 (기본: 찌푸림) -->
+  <g class="brow-default brow-chewing">
+    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <g class="brow-angry brow-smirk" style="display:none">
+    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <g class="eyes-default eyes-chewing eyes-smirk">
+    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+  </g>
+  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <g class="eyes-angry" style="display:none">
+    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="75" cy="95" r="7" fill="#333"/>
+    <circle cx="125" cy="95" r="7" fill="#333"/>
+  </g>
+
+  <!-- 입 (기본: 꾹 다문) -->
+  <g class="mouth-default">
+    <line x1="75" y1="135" x2="125" y2="135" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (씹는중: 조금 벌림) -->
+  <g class="mouth-chewing" style="display:none">
+    <path d="M75,132 Q100,142 125,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (분노: 크게 벌린 화남) -->
+  <g class="mouth-angry" style="display:none">
+    <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (비웃음: 한쪽만 올라간) -->
+  <g class="mouth-smirk" style="display:none">
+    <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 볼 홍조 (씹는중에만) -->
+  <g class="blush" style="display:none">
+    <ellipse cx="58" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+    <ellipse cx="142" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+  </g>
+
+  <!-- 이마 핏줄 (분노에만) -->
+  <g class="vein" style="display:none">
+    <path d="M85,45 L90,38 L95,45 L100,35" stroke="#ff4d4d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
     </div>
     <p class="intro-text">남자친구가 라미네이트를 했대...<br>어느 이빨인지는 모르지만<br>엿이나 한번 먹여볼까?</p>
     <button id="btn-start">엿 드시겠어요?</button>
@@ -26,7 +80,62 @@
       <span class="chance" data-index="2">🍬</span>
     </div>
     <div class="character-wrap">
-      <div class="character-placeholder">😤</div>
+      <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
+  <!-- 얼굴 베이스 -->
+  <circle cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
+
+  <!-- 눈썹 (기본: 찌푸림) -->
+  <g class="brow-default brow-chewing">
+    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <g class="brow-angry brow-smirk" style="display:none">
+    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <g class="eyes-default eyes-chewing eyes-smirk">
+    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+  </g>
+  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <g class="eyes-angry" style="display:none">
+    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="75" cy="95" r="7" fill="#333"/>
+    <circle cx="125" cy="95" r="7" fill="#333"/>
+  </g>
+
+  <!-- 입 (기본: 꾹 다문) -->
+  <g class="mouth-default">
+    <line x1="75" y1="135" x2="125" y2="135" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (씹는중: 조금 벌림) -->
+  <g class="mouth-chewing" style="display:none">
+    <path d="M75,132 Q100,142 125,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (분노: 크게 벌린 화남) -->
+  <g class="mouth-angry" style="display:none">
+    <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (비웃음: 한쪽만 올라간) -->
+  <g class="mouth-smirk" style="display:none">
+    <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 볼 홍조 (씹는중에만) -->
+  <g class="blush" style="display:none">
+    <ellipse cx="58" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+    <ellipse cx="142" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+  </g>
+
+  <!-- 이마 핏줄 (분노에만) -->
+  <g class="vein" style="display:none">
+    <path d="M85,45 L90,38 L95,45 L100,35" stroke="#ff4d4d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
     </div>
     <div id="tooth-grid"></div>
   </section>
@@ -34,7 +143,62 @@
   <!-- 성공 화면 -->
   <section id="screen-success">
     <div class="character-wrap">
-      <div class="character-placeholder">😏</div>
+      <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
+  <!-- 얼굴 베이스 -->
+  <circle cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
+
+  <!-- 눈썹 (기본: 찌푸림) -->
+  <g class="brow-default brow-chewing">
+    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <g class="brow-angry brow-smirk" style="display:none">
+    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <g class="eyes-default eyes-chewing eyes-smirk">
+    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+  </g>
+  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <g class="eyes-angry" style="display:none">
+    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="75" cy="95" r="7" fill="#333"/>
+    <circle cx="125" cy="95" r="7" fill="#333"/>
+  </g>
+
+  <!-- 입 (기본: 꾹 다문) -->
+  <g class="mouth-default">
+    <line x1="75" y1="135" x2="125" y2="135" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (씹는중: 조금 벌림) -->
+  <g class="mouth-chewing" style="display:none">
+    <path d="M75,132 Q100,142 125,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (분노: 크게 벌린 화남) -->
+  <g class="mouth-angry" style="display:none">
+    <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (비웃음: 한쪽만 올라간) -->
+  <g class="mouth-smirk" style="display:none">
+    <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 볼 홍조 (씹는중에만) -->
+  <g class="blush" style="display:none">
+    <ellipse cx="58" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+    <ellipse cx="142" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+  </g>
+
+  <!-- 이마 핏줄 (분노에만) -->
+  <g class="vein" style="display:none">
+    <path d="M85,45 L90,38 L95,45 L100,35" stroke="#ff4d4d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
     </div>
     <p id="success-text" class="result-text"></p>
     <button class="btn-replay">다시 하기</button>
@@ -43,7 +207,62 @@
   <!-- 실패 화면 -->
   <section id="screen-fail">
     <div class="character-wrap">
-      <div class="character-placeholder">😡</div>
+      <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
+  <!-- 얼굴 베이스 -->
+  <circle cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
+
+  <!-- 눈썹 (기본: 찌푸림) -->
+  <g class="brow-default brow-chewing">
+    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <g class="brow-angry brow-smirk" style="display:none">
+    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <g class="eyes-default eyes-chewing eyes-smirk">
+    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+  </g>
+  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <g class="eyes-angry" style="display:none">
+    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
+    <circle cx="75" cy="95" r="7" fill="#333"/>
+    <circle cx="125" cy="95" r="7" fill="#333"/>
+  </g>
+
+  <!-- 입 (기본: 꾹 다문) -->
+  <g class="mouth-default">
+    <line x1="75" y1="135" x2="125" y2="135" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (씹는중: 조금 벌림) -->
+  <g class="mouth-chewing" style="display:none">
+    <path d="M75,132 Q100,142 125,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (분노: 크게 벌린 화남) -->
+  <g class="mouth-angry" style="display:none">
+    <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+  </g>
+  <!-- 입 (비웃음: 한쪽만 올라간) -->
+  <g class="mouth-smirk" style="display:none">
+    <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 볼 홍조 (씹는중에만) -->
+  <g class="blush" style="display:none">
+    <ellipse cx="58" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+    <ellipse cx="142" cy="115" rx="14" ry="8" fill="#ffb3b3" opacity="0.6"/>
+  </g>
+
+  <!-- 이마 핏줄 (분노에만) -->
+  <g class="vein" style="display:none">
+    <path d="M85,45 L90,38 L95,45 L100,35" stroke="#ff4d4d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
     </div>
     <p id="fail-text" class="result-text"></p>
     <button class="btn-replay">다시 하기</button>

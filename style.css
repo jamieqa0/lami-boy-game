@@ -76,3 +76,36 @@ button:active { transform: scale(0.95); }
   font-size: 8rem;
   line-height: 1;
 }
+
+/* ── Character SVG ── */
+.character { display: block; }
+
+/* State: default (기본값, 클래스 없음) */
+.character .brow-angry,
+.character .brow-smirk,
+.character .eyes-angry,
+.character .mouth-chewing,
+.character .mouth-angry,
+.character .mouth-smirk,
+.character .blush,
+.character .vein { display: none; }
+
+/* State: chewing */
+.character.state-chewing .mouth-default { display: none; }
+.character.state-chewing .mouth-chewing { display: block; }
+.character.state-chewing .blush { display: block; }
+
+/* State: angry */
+.character.state-angry .brow-default { display: none; }
+.character.state-angry .brow-angry { display: block; }
+.character.state-angry .eyes-default { display: none; }
+.character.state-angry .eyes-angry { display: block; }
+.character.state-angry .mouth-default { display: none; }
+.character.state-angry .mouth-angry { display: block; }
+.character.state-angry .vein { display: block; }
+
+/* State: smirk */
+.character.state-smirk .brow-default { display: none; }
+.character.state-smirk .brow-angry { display: block; }
+.character.state-smirk .mouth-default { display: none; }
+.character.state-smirk .mouth-smirk { display: block; }
