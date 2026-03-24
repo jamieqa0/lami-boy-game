@@ -182,3 +182,28 @@ button:active { transform: scale(0.95); }
   display: block;
   animation: flash 0.4s ease-out forwards;
 }
+
+/* ── Game screen layout ── */
+#screen-game {
+  justify-content: flex-start;
+  padding-top: 1.5rem;
+}
+
+/* ── Tooth grid centering ── */
+#tooth-grid {
+  margin: 0 auto;
+}
+
+/* ── Start screen title ── */
+#screen-start::before {
+  content: '라미네이트 남친 게임';
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-dark);
+}
+
+/* ── Result screens ── */
+#screen-success .character,
+#screen-fail .character {
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+}
