@@ -92,8 +92,8 @@ function startGame() {
   state.locked = false;
   setCharacterState(null);
   updateHud();
-  buildTeethGrid();
   showScreen('game');
+  buildTeethGrid();
 }
 
 // ── Wire start button ──
