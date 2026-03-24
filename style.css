@@ -109,3 +109,39 @@ button:active { transform: scale(0.95); }
 .character.state-smirk .brow-angry { display: block; }
 .character.state-smirk .mouth-default { display: none; }
 .character.state-smirk .mouth-smirk { display: block; }
+
+/* ── Tooth Grid ── */
+#tooth-grid {
+  position: relative;
+  width: min(340px, 90vw);
+  height: min(200px, 55vw);
+  margin-top: 1rem;
+}
+
+.tooth {
+  position: absolute;
+  width: min(28px, 7.5vw);
+  height: min(36px, 9.5vw);
+  background: var(--tooth-default);
+  border: 2px solid #bbb;
+  border-radius: 4px 4px 8px 8px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background 0.2s;
+}
+
+.tooth:hover:not(.clicked):not(:disabled) {
+  background: #f0f0f0;
+  border-color: #888;
+}
+
+.tooth.clicked {
+  background: var(--tooth-used);
+  cursor: default;
+  border-color: #cca000;
+}
+
+.tooth.laminate-fail {
+  background: var(--tooth-fail);
+  border-color: #cc0000;
+}
