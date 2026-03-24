@@ -148,3 +148,19 @@ function onToothClick(index) {
 document.querySelectorAll('.btn-replay').forEach(btn => {
   btn.addEventListener('click', () => showScreen('start'));
 });
+
+// ── Animation Helpers ──
+function shakeBtn(btn) {
+  btn.classList.remove('shaking');
+  void btn.offsetWidth; // force reflow to restart animation
+  btn.classList.add('shaking');
+  btn.addEventListener('animationend', () => btn.classList.remove('shaking'), { once: true });
+}
+
+function flashScreen() {
+  const overlay = document.getElementById('flash-overlay');
+  overlay.classList.remove('active');
+  void overlay.offsetWidth;
+  overlay.classList.add('active');
+  overlay.addEventListener('animationend', () => overlay.classList.remove('active'), { once: true });
+}

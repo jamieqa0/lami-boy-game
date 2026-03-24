@@ -145,3 +145,40 @@ button:active { transform: scale(0.95); }
   background: var(--tooth-fail);
   border-color: #cc0000;
 }
+
+/* ── Animations ── */
+
+/* Tooth shake on safe click */
+@keyframes shake {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+  20%       { transform: translate(-50%, -50%) rotate(-8deg); }
+  40%       { transform: translate(-50%, -50%) rotate(8deg); }
+  60%       { transform: translate(-50%, -50%) rotate(-5deg); }
+  80%       { transform: translate(-50%, -50%) rotate(5deg); }
+}
+.tooth.shaking { animation: shake 0.2s ease-in-out; }
+
+/* Laminate fly-out */
+@keyframes flyout {
+  0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, -250%) scale(1.4) rotate(30deg); opacity: 0; }
+}
+.tooth.laminate-fail { animation: flyout 0.3s ease-out forwards; }
+
+/* Screen red flash on fail */
+@keyframes flash {
+  0%, 100% { opacity: 0; }
+  30%       { opacity: 0.45; }
+}
+#flash-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 100;
+}
+#flash-overlay.active {
+  display: block;
+  animation: flash 0.4s ease-out forwards;
+}
