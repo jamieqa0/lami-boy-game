@@ -1,0 +1,78 @@
+/* ── Custom Properties ── */
+:root {
+  --bg: #fff9f0;
+  --accent: #ff4d4d;
+  --tooth-default: #ffffff;
+  --tooth-used: #ffe08a;
+  --tooth-fail: #ff4d4d;
+  --text-dark: #222;
+  --max-width: 480px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'Apple SD Gothic Neo', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* ── Screen container ── */
+section {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+/* Screen visibility controlled by body class */
+body.screen-start   #screen-start  { display: flex; }
+body.screen-game    #screen-game   { display: flex; }
+body.screen-success #screen-success { display: flex; }
+body.screen-fail    #screen-fail   { display: flex; }
+
+/* ── Typography ── */
+.intro-text, .result-text {
+  font-size: 1.1rem;
+  text-align: center;
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+
+.result-text {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* ── Buttons ── */
+button {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border: 3px solid var(--text-dark);
+  background: var(--bg);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.1s;
+}
+button:active { transform: scale(0.95); }
+
+/* ── HUD (chances) ── */
+.hud {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 2rem;
+}
+.chance.used { opacity: 0.2; }
+
+/* ── Character placeholder (replaced by SVG in Task 3) ── */
+.character-placeholder {
+  font-size: 8rem;
+  line-height: 1;
+}
