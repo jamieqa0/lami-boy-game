@@ -44,8 +44,8 @@ const VOICE_LINES = {
       "text": "으아아악!"
     },
     {
-      "src": "voice/c1c4ea29a1.mp3",
-      "text": "으악, 내 이!"
+      "src": "voice/196e028fc0.mp3",
+      "text": "내 이빨!!"
     }
   ],
   "yay": [
