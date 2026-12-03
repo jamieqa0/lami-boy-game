@@ -74,8 +74,8 @@ const VOICE_LINES = {
   ],
   "lose": [
     {
-      "src": "voice/b6d7e79907.mp3",
-      "text": "어이구 내 돈!"
+      "src": "voice/96f2ce4339.mp3",
+      "text": "어이구 내 텅장 깨지는 소리!"
     },
     {
       "src": "voice/4c058e2ec7.mp3",
