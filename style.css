@@ -532,9 +532,39 @@ body.rage .speech {
   border-color: var(--ink);
 }
 .tooth:active { transform: translateY(var(--arc)) rotate(var(--tilt)) scale(0.9); }
-/* canines: pointy tip toward the other jaw */
-.teeth-upper .tooth.canine { border-radius: 4px 4px 50% 50% / 4px 4px 70% 70%; }
-.teeth-lower .tooth.canine { border-radius: 50% 50% 4px 4px / 70% 70% 4px 4px; }
+/* tooth types (free edge faces the other jaw) */
+/* central incisor: wide, flat edge */
+.teeth-upper .tooth.t-central { border-radius: 2px 2px 5px 5px; }
+.teeth-lower .tooth.t-central { border-radius: 5px 5px 2px 2px; }
+/* lateral incisor: rounded corners */
+.teeth-upper .tooth.t-lateral { border-radius: 2px 2px 9px 9px; }
+.teeth-lower .tooth.t-lateral { border-radius: 9px 9px 2px 2px; }
+/* canine: long and pointy */
+.teeth-upper .tooth.t-canine { border-radius: 4px 4px 50% 50% / 4px 4px 75% 75%; }
+.teeth-lower .tooth.t-canine { border-radius: 50% 50% 4px 4px / 75% 75% 4px 4px; }
+/* premolar: short, rounded, a shallow groove */
+.teeth-upper .tooth.t-premolar { border-radius: 3px 3px 45% 45% / 3px 3px 40% 40%; }
+.teeth-lower .tooth.t-premolar { border-radius: 45% 45% 3px 3px / 40% 40% 3px 3px; }
+/* molar: wide and short, set further back (darker), bumpy with cusp grooves */
+.teeth-upper .tooth.t-molar { border-radius: 3px 3px 30% 30% / 3px 3px 25% 25%; }
+.teeth-lower .tooth.t-molar { border-radius: 30% 30% 3px 3px / 25% 25% 3px 3px; }
+.tooth.t-molar:not(.clicked):not(.laminate-fail),
+.tooth.t-premolar:not(.clicked):not(.laminate-fail) { filter: brightness(0.9); }
+.tooth.t-molar::after,
+.tooth.t-premolar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 30%;
+  border-left: 1.5px solid rgba(90, 70, 60, 0.35);
+}
+.tooth.t-molar::after { box-shadow: -5px 0 0 -0.5px rgba(90, 70, 60, 0.0); }
+.teeth-upper .tooth.t-molar::after,
+.teeth-upper .tooth.t-premolar::after { bottom: 0; }
+.teeth-lower .tooth.t-molar::after,
+.teeth-lower .tooth.t-premolar::after { top: 0; }
+.tooth.laminate-fail::after { display: none; }
 .tooth:focus-visible { outline: 3px solid var(--candy); outline-offset: 1px; }
 
 /* yeot stuck on a safe tooth */

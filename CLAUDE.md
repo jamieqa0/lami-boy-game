@@ -45,7 +45,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 윗니는 ∩, 아랫니는 ∪ 곡선(`arcOffset`: 가운데 0, 양끝 `ARC_DEPTH`). 잇몸은 이빨마다 `::before`로 붙어 곡선을 따라감.
 
 `buildMouthPanel()` — `.teeth-upper` / `.teeth-lower`에 각 12개(`TOOTH_COUNT`) `<button class="tooth">` 생성 (index 0-11 위, 12-23 아래).
-사람 이처럼 들쭉날쭉: 매 판 랜덤 `--tilt`(기울기)·`--h`(길이)·`--arc` 흔들림, 위치별 `--w`(`TOOTH_WIDTHS`, 앞니가 큼), 송곳니(`CANINES`)는 `.canine`으로 뾰족.
+사람 이처럼 들쭉날쭉: 매 판 랜덤 `--tilt`(기울기)·`--h`(길이)·`--arc` 흔들림, 실제 치아 배열(`TOOTH_TYPES`: 가운데부터 중절치·측절치·송곳니·작은어금니×2·어금니)에 따라 `.t-<type>` 클래스와 `TOOTH_SHAPE`의 폭·길이를 적용 (아랫니 앞니는 더 좁음, 송곳니 뾰족, 어금니는 넓고 짧고 홈).
 flex 배치 + `--arc` CSS 변수(`translateY`)로 곡선 표현.
 tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) rotate(var(--tilt))`를 유지해야 이빨이 튀지 않음.
 `setCharacterState()`가 `#mouth-panel[data-state]`도 갱신 → chewing 시 chomp, angry 시 rage 애니메이션.

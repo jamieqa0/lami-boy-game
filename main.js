@@ -8,9 +8,15 @@ const state = {
 
 // ── Constants ──
 const TOOTH_COUNT = 12;  // per row
-// width factor per position: big front teeth in the middle, small molars at the ends (sums to 12)
-const TOOTH_WIDTHS = [0.82, 0.88, 0.92, 1.0, 1.08, 1.3, 1.3, 1.08, 1.0, 0.92, 0.88, 0.82];
-const CANINES = [3, 8]; // pointy teeth
+// real dental layout, 6 per side from the middle out:
+// central incisor, lateral incisor, canine, premolar ×2, molar
+const SIDE_TYPES = ['central', 'lateral', 'canine', 'premolar', 'premolar', 'molar'];
+const TOOTH_TYPES = [...SIDE_TYPES].reverse().concat(SIDE_TYPES);
+// width / length factors per type; lower incisors are narrower than upper ones
+const TOOTH_SHAPE = {
+  upper: { central: [1.3, 1.1], lateral: [0.92, 1.0], canine: [0.95, 1.15], premolar: [0.88, 0.85], molar: [1.12, 0.72] },
+  lower: { central: [0.82, 1.0], lateral: [0.88, 1.0], canine: [0.95, 1.15], premolar: [0.95, 0.85], molar: [1.25, 0.72] },
+};
 const LAMINATE_COUNT = 3;
 const ARC_DEPTH = 16;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
@@ -78,11 +84,13 @@ function buildMouthPanel() {
       const offset = (arcOffset(i) + jitter) * (row === 0 ? 1 : -1);
       btn.style.setProperty('--arc', `${offset}px`);
       btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 16).toFixed(1)}deg`);
-      btn.style.setProperty('--w', TOOTH_WIDTHS[i]);
-      btn.style.setProperty('--h', (0.8 + Math.random() * 0.35).toFixed(2));
+      const type = TOOTH_TYPES[i];
+      const [w, h] = TOOTH_SHAPE[row === 0 ? 'upper' : 'lower'][type];
+      btn.classList.add(`t-${type}`);
+      btn.style.setProperty('--w', w);
+      btn.style.setProperty('--h', (h * (0.85 + Math.random() * 0.25)).toFixed(2));
       if (Math.random() < 0.25) btn.classList.add('ivory');                  // slightly yellow tooth
       if (crowded[row].includes(i)) btn.classList.add('crowded');           // snaggletooth overlapping its neighbors
-      if (CANINES.includes(i)) btn.classList.add('canine');
       btn.addEventListener('click', () => onToothClick(index));
       rowEl.appendChild(btn);
     }
