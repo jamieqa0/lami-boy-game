@@ -858,3 +858,29 @@ body.rage .speech {
   from { transform: scale(0.5) rotate(-30deg); opacity: 0.35; }
   to   { transform: scale(1.2) rotate(15deg); opacity: 1; }
 }
+
+/* ── State: puzzled (오묘: the laminate feels off, a beat before it comes loose) ── */
+.character .brow-puzzled,
+.character .eyes-puzzled,
+.character .sweat { display: none; }
+.character.state-puzzled .brow-default { display: none; }
+.character.state-puzzled .brow-puzzled { display: block; }
+.character.state-puzzled .eyes-default { display: none; }
+.character.state-puzzled .eyes-puzzled { display: block; }
+.character.state-puzzled .sweat { display: block; animation: sweat-slide 1s ease-in forwards; }
+.character .dart { animation: dart 0.7s steps(1) infinite; }
+@keyframes dart {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(5px, 1px); }
+}
+@keyframes sweat-slide {
+  from { transform: translateY(-4px); opacity: 0; }
+  30%  { opacity: 1; }
+  to   { transform: translateY(8px); opacity: 1; }
+}
+/* the mouth does one slow, suspicious half-chew */
+#mouth-panel[data-state="puzzled"] .mouth-hole { animation: chew-doubt 1s ease-in-out; }
+@keyframes chew-doubt {
+  0%, 100% { min-height: var(--open); }
+  40%      { min-height: calc((var(--open) + var(--closed)) / 2); }
+}

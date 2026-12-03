@@ -69,7 +69,7 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 
 - `state.locked === true` → 무시
 - 이미 클릭한 이빨 → 무시
-- 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(갈려서 작게 남은 원래 이) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 2500ms 후 fail 화면
+- 라미네이트 이빨 클릭 → 먼저 평소처럼 한 번 씹고(950ms) → `state-puzzled`(오묘: 한쪽 눈썹만 올라감, 한 눈 가늘게, 눈동자 굴림, 식은땀) → 2050ms에 `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(갈려서 작게 남은 원래 이) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 4150ms에 fail 화면
 - 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing`(엿별 대사) → 950ms 후 기본 복귀
 - 3번째 안전 클릭 → 마지막 엿도 씹고(950ms) → `state-happy` → 1600ms에 success 화면
 
@@ -88,9 +88,9 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 ### 효과음 (`sound.js`)
 
 Web Audio API로 소리를 직접 합성 (오디오 파일 없음). 전역 `sfx` — `tap/start/chew/pop/fail/success/stick/glint/boom/fanfare`, `toggleMute()/isMuted()` (localStorage `lami-muted`).
-`sfx.buzz(name)` — 진동 (`navigator.vibrate`, 안드로이드만. iOS 사파리는 미지원). `sfx.say(text, mood)` — 남친 대사를 브라우저 한국어 TTS로 읽음 (mood별 rate/pitch, 남자 음성이 없으면 첫 한국어 음성을 낮은 pitch로). 음소거 시 셋 다 꺼짐.
-`setSpeech(text, mood)` — mood를 주면 말풍선과 함께 소리 내어 읽음.
-`main.js`보다 먼저 로드. AudioContext는 첫 재생 때 만들어지므로 첫 호출은 클릭 핸들러 안에서 해야 함.
+`sfx.buzz(name)` — 진동 (`navigator.vibrate`, 안드로이드만).
+`sfx.voice(mood)` — 남친 목소리: 말풍선 대사는 읽지 않고, 순간마다 짧은 한마디만 랜덤 재생 (`voice/*.mp3`, `voice/voice.js`의 `VOICE_LINES = { mood: [{src,text}] }`; mood = idle/chew/puzzled/rage/yay/win/lose). 파일은 `voice/make_voice.py`(edge-tts, ko-KR-InJoonNeural 남자 음성)로 만들고, 대사를 바꾸면 다시 실행. Web Audio로 재생(iOS 타이머 재생 대응), 못 불러오면 브라우저 TTS.
+`sfx.music(name)` / `sfx.stopMusic()` — 합성 루프 음악 intro/win/lose. `showScreen()`이 화면별로 틀고 끔. 시작 화면 음악은 첫 터치 때 시작(브라우저 자동재생 제한). 음소거 시 소리·진동·목소리·음악 모두 꺼짐.
 
 ### 말풍선
 

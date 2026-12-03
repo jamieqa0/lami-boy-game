@@ -260,45 +260,138 @@ const sfx = (() => {
     try { navigator.vibrate(VIBES[name] || 0); } catch (e) { /* ignore */ }
   }
 
-  // ── Voice: read the boyfriend's lines with the browser's Korean TTS ──
-  const MOODS = {
-    idle:    { rate: 0.95, pitch: 0.8 },
-    chewing: { rate: 1.0,  pitch: 0.85 },
-    stuck:   { rate: 0.9,  pitch: 0.9 },
-    angry:   { rate: 1.35, pitch: 0.6 },
-    happy:   { rate: 1.0,  pitch: 1.1 },
-  };
-  let koVoice = null;
-  function pickVoice() {
-    if (!window.speechSynthesis) return null;
-    if (koVoice) return koVoice;
-    const voices = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang));
-    // prefer a male-sounding voice when the name hints at it
-    koVoice = voices.find(v => /male|남|InJoon|Hyunsu|Minsu/i.test(v.name) && !/female|여/i.test(v.name)) || voices[0] || null;
-    return koVoice;
+  // ── Voice: one short, punchy word per moment (voice/*.mp3, male neural voice) ──
+  // The bubbles keep the long text; the voice never reads it. VOICE_LINES (voice/voice.js)
+  // is { mood: [{ src, text }] }. Played through Web Audio so timer-started clips work on iOS.
+  const clipCache = {};
+  let clipSource = null;
+  let clipToken = 0;
+  function loadClip(src) {
+    const c = getCtx();
+    if (!c) return Promise.reject(new Error('no audio'));
+    if (!clipCache[src]) {
+      clipCache[src] = fetch(src)
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then((b) => new Promise((res, rej) => c.decodeAudioData(b, res, rej)))
+        .catch((e) => { delete clipCache[src]; throw e; });
+    }
+    return clipCache[src];
   }
-  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { koVoice = null; pickVoice(); };
-
-  function say(text, mood) {
-    if (muted || !window.speechSynthesis || !text) return;
-    const clean = text.replace(/[💕😭✨🤫]/gu, '').replace(/\(.*?\)/g, '').replace(/ㅎㅎ/g, '').trim();
-    if (!clean) return;
-    const u = new SpeechSynthesisUtterance(clean);
-    const m = MOODS[mood] || MOODS.idle;
+  function stopVoice() {
+    clipToken++;
+    if (clipSource) { try { clipSource.stop(); } catch (e) { /* already stopped */ } clipSource = null; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  }
+  // browser TTS, only if a clip can't be loaded (e.g. opened from file://)
+  function speak(text) {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ko-KR';
-    u.rate = m.rate;
-    u.pitch = m.pitch;
-    u.volume = 1;
-    const v = pickVoice();
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); // never queue up stale lines
+    u.pitch = 0.7;
     speechSynthesis.speak(u);
+  }
+  function voice(mood) {
+    if (muted || typeof VOICE_LINES === 'undefined' || !VOICE_LINES[mood]) return;
+    const pick = VOICE_LINES[mood][Math.floor(Math.random() * VOICE_LINES[mood].length)];
+    stopVoice();
+    const my = clipToken;
+    loadClip(pick.src).then((buf) => {
+      if (my !== clipToken || muted) return;
+      const c = getCtx();
+      const s = c.createBufferSource();
+      s.buffer = buf;
+      s.connect(c.destination);
+      s.onended = () => { s.disconnect(); if (clipSource === s) clipSource = null; };
+      s.start();
+      clipSource = s;
+    }).catch(() => { if (my === clipToken) speak(pick.text); });
+  }
+  // warm the cache (call from a click so the AudioContext exists)
+  function preloadVoices() {
+    if (muted || typeof VOICE_LINES === 'undefined') return;
+    Object.values(VOICE_LINES).flat().forEach((v) => loadClip(v.src).catch(() => {}));
+  }
+
+  // ── Background music: tiny synthesized loops (intro / win / lose) ──
+  const N = (n) => 440 * Math.pow(2, (n - 69) / 12); // MIDI note -> Hz
+  const SONGS = {
+    // cheeky, bouncy intro (F major, staccato)
+    intro: { bpm: 132, wave: 'square', vol: 0.06, bassVol: 0.09,
+      melody: [72, 0, 69, 72, 74, 0, 72, 0, 77, 76, 74, 72, 74, 0, 0, 0,
+               72, 0, 69, 72, 74, 0, 77, 0, 79, 77, 76, 74, 72, 0, 0, 0],
+      bass:   [53, 60, 53, 60, 58, 65, 58, 65, 53, 60, 53, 60, 48, 55, 48, 55] },
+    // sweet, light win loop (C major)
+    win:   { bpm: 116, wave: 'triangle', vol: 0.11, bassVol: 0.08,
+      melody: [76, 79, 84, 79, 81, 79, 76, 0, 77, 81, 84, 81, 79, 0, 0, 0,
+               76, 79, 84, 86, 88, 86, 84, 81, 79, 77, 76, 74, 72, 0, 0, 0],
+      bass:   [48, 55, 52, 55, 53, 57, 53, 57, 48, 55, 52, 55, 43, 50, 47, 50] },
+    // sulky tuba-ish lose loop (A minor, slow)
+    lose:  { bpm: 92, wave: 'sawtooth', vol: 0.05, bassVol: 0.1, lowpass: 900,
+      melody: [69, 0, 68, 0, 67, 0, 66, 65, 64, 0, 0, 0, 65, 64, 63, 0],
+      bass:   [45, 0, 44, 0, 43, 0, 42, 0] },
+  };
+  let musicTimer = null;
+  let musicBus = null;
+  function stopMusic() {
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (musicBus && ctx) {
+      const bus = musicBus;
+      bus.gain.setTargetAtTime(FLOOR, ctx.currentTime, 0.08);
+      setTimeout(() => bus.disconnect(), 400);
+    }
+    musicBus = null;
+  }
+  function music(name) {
+    stopMusic();
+    const c = ready();
+    const song = SONGS[name];
+    if (!c || !song) return;
+    musicBus = c.createGain();
+    musicBus.gain.value = 1;
+    musicBus.connect(master);
+    const bus = musicBus;
+    const step = 60 / song.bpm / 2; // eighth notes
+    let i = 0;
+    let next = c.currentTime + 0.05;
+    const note = (midi, t, vol, wave, len) => {
+      if (!midi) return;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = wave;
+      o.frequency.value = N(midi);
+      g.gain.setValueAtTime(FLOOR, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(FLOOR, t + len);
+      let tail = o;
+      if (song.lowpass) {
+        const f = c.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = song.lowpass;
+        o.connect(f);
+        tail = f;
+      }
+      tail.connect(g);
+      g.connect(bus);
+      o.start(t);
+      o.stop(t + len + 0.02);
+      o.onended = () => { o.disconnect(); g.disconnect(); if (tail !== o) tail.disconnect(); };
+    };
+    // schedule a little ahead, the usual Web Audio look-ahead pattern
+    musicTimer = setInterval(() => {
+      if (muted) return stopMusic();
+      while (next < c.currentTime + 0.3) {
+        note(song.melody[i % song.melody.length], next, song.vol, song.wave, step * 0.9);
+        if (i % 2 === 0) note(song.bass[(i / 2) % song.bass.length], next, song.bassVol, 'triangle', step * 1.8);
+        next += step;
+        i++;
+      }
+    }, 60);
   }
 
   function toggleMute() {
     muted = !muted;
     writeMuted(muted);
-    if (muted && window.speechSynthesis) speechSynthesis.cancel();
+    if (muted) { stopVoice(); stopMusic(); }
     return muted;
   }
 
@@ -306,5 +399,5 @@ const sfx = (() => {
     return muted;
   }
 
-  return { tap, start, chew, pop, fail, success, stick, glint, boom, fanfare, buzz, say, toggleMute, isMuted };
+  return { tap, start, chew, pop, fail, success, stick, glint, boom, fanfare, buzz, voice, stopVoice, preloadVoices, music, stopMusic, toggleMute, isMuted };
 })();

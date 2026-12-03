@@ -45,6 +45,7 @@ const SPEECH = {
   chewing: ['우물우물...', '이거 몇 칼로리야?', '쩝쩝... 효율적이진 않네'],
   angry:   ['야!!!!!!!', '내 120만원!!!!', '이게 얼마짜린데!!!', '견적 다시 내야 돼!!!', '이 엿 누가 샀어!!!', '치과 몇 시까지 해!!!'],
   smirk:   ['흥.', '이게 다야?'],
+  puzzled: ['...어? 뭔가 쑥 빠지는 느낌이...', '...잠깐. 이 식감 뭐지?', '...어? 이가 좀 가벼워졌는데?'],
   happy:   ['...인정. 맛있다', '달달하네 ㅎㅎ'],
 };
 const FAIL_TEXTS = [
@@ -99,9 +100,17 @@ function buildMouthPanel() {
 }
 
 // ── Screen Switching ──
+const SCREEN_MUSIC = { start: 'intro', success: 'win', fail: 'lose' };
 function showScreen(name) {
   document.body.className = `screen-${name}`; // also clears .rage
+  if (SCREEN_MUSIC[name]) sfx.music(SCREEN_MUSIC[name]);
+  else sfx.stopMusic();
 }
+// browsers only allow sound after a tap, so the intro tune starts on the first touch
+document.addEventListener('pointerdown', function firstTouch() {
+  document.removeEventListener('pointerdown', firstTouch);
+  if (document.body.classList.contains('screen-start')) sfx.music('intro');
+});
 
 // ── Character State ──
 const VARIANT_STATES = ['angry', 'happy']; // these have 3 random looks each
@@ -111,13 +120,15 @@ function setCharacterState(stateName) {
   if (VARIANT_STATES.includes(stateName)) cls += ` v-${1 + Math.floor(Math.random() * 3)}`;
   document.querySelectorAll('.character').forEach(el => el.setAttribute('class', cls));
   document.getElementById('mouth-panel').dataset.state = stateName || '';
-  setSpeech(randomFrom(SPEECH[stateName || 'idle']), stateName || 'idle');
+  setSpeech(randomFrom(SPEECH[stateName || 'idle']));
+  // the voice only says one short, punchy word; the bubble carries the long line
+  const VOICE_FOR = { chewing: 'chew', puzzled: 'puzzled', angry: 'rage', happy: 'yay' };
+  if (VOICE_FOR[stateName]) sfx.voice(VOICE_FOR[stateName]);
 }
 
 // ── Speech bubble ──
 // text: the bubble line; mood (optional): also read it aloud in that tone
-function setSpeech(text, mood) {
-  if (mood) sfx.say(text, mood);
+function setSpeech(text) {
   const el = document.getElementById('speech');
   el.textContent = text;
   // restart the pop-in animation
@@ -161,6 +172,7 @@ function startGame() {
   updateHud();
   showScreen('game');
   buildMouthPanel();
+  sfx.preloadVoices();
 }
 
 // ── Wire start button ──
@@ -200,9 +212,18 @@ function onToothClick(index) {
     stickYeot(btn, YEOTS[state.clicksLeft - 1]);
     paintYeot(document.querySelector('#fly-at-you .yeot-blob'), YEOTS[state.clicksLeft - 1]); // flies at the player on the fail screen
     btn.classList.add('stuck');
-    setSpeech('...어? 뭔가 쑥 빠지는 느낌이...', 'stuck');
     sfx.stick();
     sfx.buzz('stick');
+    // he chews it like any other yeot first...
+    setCharacterState('chewing');
+    setSpeech(randomFrom(YEOTS[state.clicksLeft - 1].lines));
+    sfx.chew();
+    sfx.buzz('chew');
+    // ...then something feels off
+    setTimeout(() => {
+      setCharacterState('puzzled');
+      sfx.buzz('stick');
+    }, 950);
     setTimeout(() => {
       pullTooth(btn);
       // a couple of the other laminates catch the light and sparkle
@@ -225,14 +246,14 @@ function onToothClick(index) {
       sfx.buzz('rage');
       setTimeout(sfx.glint, 250);
       flashScreen();
-    }, 400);
+    }, 2050);
     setTimeout(() => {
       const line = randomFrom(FAIL_TEXTS);
       document.getElementById('fail-text').textContent = line;
       showScreen('fail');
-      sfx.say(line, 'angry');
+      setTimeout(() => sfx.voice('lose'), 500);
       state.locked = false;
-    }, 2500); // let the rage play out (and the gap show a little longer)
+    }, 4150); // chew, puzzled beat, then the rage plays out
   } else {
     // ── SAFE PATH ──
     const yeot = YEOTS[state.clicksLeft - 1];
@@ -248,7 +269,7 @@ function onToothClick(index) {
     if (isLastClick) {
       // chew the last yeot, then beam and move on
       setCharacterState('chewing');
-      setSpeech(randomFrom(yeot.lines), 'chewing');
+      setSpeech(randomFrom(yeot.lines));
       sfx.chew();
       sfx.buzz('chew');
       setTimeout(() => {
@@ -261,12 +282,12 @@ function onToothClick(index) {
         const line = randomFrom(SUCCESS_TEXTS);
         document.getElementById('success-text').textContent = line;
         showScreen('success');
-        sfx.say(line, 'happy');
+        setTimeout(() => sfx.voice('win'), 500);
         state.locked = false;
       }, 1600);
     } else {
       setCharacterState('chewing');
-      setSpeech(randomFrom(yeot.lines), 'chewing');
+      setSpeech(randomFrom(yeot.lines));
       sfx.chew();
       sfx.buzz('chew');
       setTimeout(() => {
