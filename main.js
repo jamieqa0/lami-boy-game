@@ -17,7 +17,7 @@ const TOOTH_SHAPE = {
   upper: { central: [1.25, 1.1], lateral: [0.95, 1.0], canine: [0.95, 1.08], premolar: [0.92, 0.9], molar: [1.05, 0.82] },
   lower: { central: [0.9, 1.0], lateral: [0.92, 1.0], canine: [0.95, 1.08], premolar: [0.98, 0.9], molar: [1.15, 0.82] },
 };
-const LAMINATE_COUNT = 5; // 24 teeth, 3 tries → ~48% to win
+const LAMINATE_COUNT = 6; // 24 teeth, 3 tries → ~40% to win
 const ARC_DEPTH = 11;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
 const YEOTS = [
