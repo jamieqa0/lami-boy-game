@@ -100,17 +100,16 @@ function buildMouthPanel() {
 }
 
 // ── Screen Switching ──
-const SCREEN_MUSIC = { start: 'intro', success: 'win', fail: 'lose' };
+// [song, level]: the intro keeps playing, softer, under the game
+const SCREEN_MUSIC = { start: ['intro', 1], game: ['intro', 0.45], success: ['win', 1], fail: ['lose', 1] };
 function showScreen(name) {
   document.body.className = `screen-${name}`; // also clears .rage
-  if (SCREEN_MUSIC[name]) sfx.music(SCREEN_MUSIC[name]);
-  else sfx.stopMusic();
+  sfx.music(...SCREEN_MUSIC[name]);
 }
-// browsers only allow sound after a tap, so the intro tune starts on the first touch
-document.addEventListener('pointerdown', function firstTouch() {
-  document.removeEventListener('pointerdown', firstTouch);
-  if (document.body.classList.contains('screen-start')) sfx.music('intro');
-});
+// the intro is queued right away; browsers hold all audio until the first tap or key, then it plays
+sfx.music('intro');
+['pointerdown', 'touchstart', 'keydown'].forEach(ev =>
+  document.addEventListener(ev, () => sfx.unlock(), { passive: true }));
 
 // ── Character State ──
 const VARIANT_STATES = ['angry', 'happy']; // these have 3 random looks each
@@ -191,6 +190,7 @@ function renderSoundBtn() {
 soundBtn.addEventListener('click', () => {
   sfx.toggleMute();
   renderSoundBtn();
+  if (!sfx.isMuted()) sfx.music(...SCREEN_MUSIC[document.body.classList[0].replace('screen-', '')]);
   sfx.tap();
   sfx.buzz('tap');
 });

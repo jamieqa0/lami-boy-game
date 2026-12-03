@@ -332,7 +332,9 @@ const sfx = (() => {
   };
   let musicTimer = null;
   let musicBus = null;
+  let musicName = null;
   function stopMusic() {
+    musicName = null;
     if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
     if (musicBus && ctx) {
       const bus = musicBus;
@@ -341,13 +343,19 @@ const sfx = (() => {
     }
     musicBus = null;
   }
-  function music(name) {
+  // level: 1 = full, lower to duck it under the game sounds
+  function music(name, level = 1) {
+    if (name === musicName && musicBus && ctx) { // same song: just change the level
+      musicBus.gain.setTargetAtTime(level, ctx.currentTime, 0.2);
+      return;
+    }
     stopMusic();
     const c = ready();
     const song = SONGS[name];
     if (!c || !song) return;
+    musicName = name;
     musicBus = c.createGain();
-    musicBus.gain.value = 1;
+    musicBus.gain.value = level;
     musicBus.connect(master);
     const bus = musicBus;
     const step = 60 / song.bpm / 2; // eighth notes
@@ -388,6 +396,11 @@ const sfx = (() => {
     }, 60);
   }
 
+  // browsers start audio suspended until the first tap/key; call from any gesture
+  function unlock() {
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
+
   function toggleMute() {
     muted = !muted;
     writeMuted(muted);
@@ -399,5 +412,5 @@ const sfx = (() => {
     return muted;
   }
 
-  return { tap, start, chew, pop, fail, success, stick, glint, boom, fanfare, buzz, voice, stopVoice, preloadVoices, music, stopMusic, toggleMute, isMuted };
+  return { tap, start, chew, pop, fail, success, stick, glint, boom, fanfare, buzz, voice, stopVoice, preloadVoices, music, stopMusic, unlock, toggleMute, isMuted };
 })();

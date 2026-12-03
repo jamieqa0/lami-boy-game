@@ -868,11 +868,6 @@ body.rage .speech {
 .character.state-puzzled .eyes-default { display: none; }
 .character.state-puzzled .eyes-puzzled { display: block; }
 .character.state-puzzled .sweat { display: block; animation: sweat-slide 1s ease-in forwards; }
-.character .dart { animation: dart 0.7s steps(1) infinite; }
-@keyframes dart {
-  0%   { transform: translate(0, 0); }
-  50%  { transform: translate(5px, 1px); }
-}
 @keyframes sweat-slide {
   from { transform: translateY(-4px); opacity: 0; }
   30%  { opacity: 1; }
