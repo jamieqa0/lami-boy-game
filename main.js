@@ -1,6 +1,6 @@
 // ── Game State ──
 const state = {
-  laminateIndex: null,   // 0-27, set on game start
+  laminateSet: new Set(), // 3 indexes (0-27), set on game start
   clicksLeft: 3,
   clickedTeeth: new Set(),
   locked: false,         // true during animations
@@ -8,6 +8,8 @@ const state = {
 
 // ── Constants ──
 const TOOTH_COUNT = 14;  // per row
+const LAMINATE_COUNT = 3;
+const ARC_DEPTH = 8;     // px, how far the middle teeth stick out
 const SUCCESS_TEXTS = [
   '...운 좋은 줄 알아',
   '흥. 다음엔 없어',
@@ -21,44 +23,34 @@ const FAIL_TEXTS = [
   '내 라미네이트... 내 라미네이트...',
 ];
 
-// ── Tooth Grid ──
-function buildTeethGrid() {
-  const grid = document.getElementById('tooth-grid');
-  grid.innerHTML = '';
+// ── Mouth Panel ──
+// Arc offset: 0 at both ends, ARC_DEPTH in the middle
+function arcOffset(i) {
+  const t = (i / (TOOTH_COUNT - 1)) * 2 - 1; // -1 ~ 1
+  return Math.round((1 - t * t) * ARC_DEPTH);
+}
 
-  const W = grid.offsetWidth;
-  const H = grid.offsetHeight;
-  const cx = W / 2;
-  const rx = W * 0.46;  // horizontal radius
-  const ry = H * 0.72;  // vertical radius
-
-  for (let row = 0; row < 2; row++) {
-    // row 0 = upper teeth (top arc), row 1 = lower teeth (bottom arc)
+function buildMouthPanel() {
+  const rows = [
+    document.querySelector('.teeth-upper'),
+    document.querySelector('.teeth-lower'),
+  ];
+  rows.forEach((rowEl, row) => {
+    rowEl.innerHTML = '';
     for (let i = 0; i < TOOTH_COUNT; i++) {
       const index = row * TOOTH_COUNT + i;
-      // Spread angles: upper row from π to 0 (left to right across top)
-      // Lower row from 0 to π (left to right across bottom)
-      const t = (i + 0.5) / TOOTH_COUNT;  // 0..1
-      const angle = row === 0
-        ? Math.PI - t * Math.PI          // upper: 180° → 0°
-        : t * Math.PI;                    // lower: 0° → 180°
-
-      const x = cx + rx * Math.cos(angle);
-      const y = H * 0.5 + ry * Math.sin(angle) * (row === 0 ? -1 : 1);
-
       const btn = document.createElement('button');
       btn.className = 'tooth';
       btn.dataset.index = index;
-      btn.style.left = `${x}px`;
-      btn.style.top  = `${y}px`;
+      btn.setAttribute('aria-label', `${row === 0 ? '윗니' : '아랫니'} ${i + 1}번`);
+      // upper teeth: middle hangs lower / lower teeth: middle rises higher
+      const offset = arcOffset(i) * (row === 0 ? 1 : -1);
+      btn.style.setProperty('--arc', `${offset}px`);
       btn.addEventListener('click', () => onToothClick(index));
-      grid.appendChild(btn);
+      rowEl.appendChild(btn);
     }
-  }
+  });
 }
-
-// Initialize on load
-document.addEventListener('DOMContentLoaded', buildTeethGrid);
 
 // ── Screen Switching ──
 function showScreen(name) {
@@ -68,8 +60,9 @@ function showScreen(name) {
 // ── Character State ──
 function setCharacterState(stateName) {
   document.querySelectorAll('.character').forEach(el => {
-    el.className = stateName ? `character state-${stateName}` : 'character';
+    el.setAttribute('class', stateName ? `character state-${stateName}` : 'character');
   });
+  document.getElementById('mouth-panel').dataset.state = stateName || '';
 }
 
 // ── HUD Update ──
@@ -86,14 +79,17 @@ function randomFrom(arr) {
 
 // ── Start Game ──
 function startGame() {
-  state.laminateIndex = Math.floor(Math.random() * 28);
+  state.laminateSet = new Set();
+  while (state.laminateSet.size < LAMINATE_COUNT) {
+    state.laminateSet.add(Math.floor(Math.random() * TOOTH_COUNT * 2));
+  }
   state.clicksLeft = 3;
   state.clickedTeeth = new Set();
   state.locked = false;
   setCharacterState(null);
   updateHud();
   showScreen('game');
-  buildTeethGrid();
+  buildMouthPanel();
 }
 
 // ── Wire start button ──
@@ -109,22 +105,27 @@ function onToothClick(index) {
 
   const btn = document.querySelector(`.tooth[data-index="${index}"]`);
 
-  if (index === state.laminateIndex) {
+  if (state.laminateSet.has(index)) {
     // ── FAIL PATH ──
     btn.classList.add('laminate-fail');
+    // show where the other laminates were
+    state.laminateSet.forEach(i => {
+      if (i !== index) document.querySelector(`.tooth[data-index="${i}"]`).classList.add('laminate-reveal');
+    });
     setCharacterState('angry');
     flashScreen();
     setTimeout(() => {
       document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
       showScreen('fail');
       state.locked = false;
-    }, 700);
+    }, 1100);
   } else {
     // ── SAFE PATH ──
     btn.classList.add('clicked');
     state.clicksLeft -= 1;
     updateHud();
 
+    shakeBtn(btn);
     const isLastClick = state.clicksLeft === 0;
     if (isLastClick) {
       setCharacterState('smirk');
@@ -135,7 +136,6 @@ function onToothClick(index) {
       }, 400);
     } else {
       setCharacterState('chewing');
-      shakeBtn(btn);
       setTimeout(() => {
         setCharacterState(null);
         state.locked = false;

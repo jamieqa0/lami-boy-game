@@ -33,17 +33,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `setCharacterState(stateName)` — 모든 `.character` 엘리먼트에 동시 적용
 
-### 이빨 그리드
+### 입 패널 (이빨)
 
-`buildTeethGrid()` — `#tooth-grid`에 28개 `<button class="tooth">` 동적 생성.
-삼각함수로 두 반원 배치 (위 14개 / 아래 14개). `grid.offsetWidth`에 의존하므로
-**반드시 `showScreen('game')` 호출 후에 실행**해야 함 (그래야 offsetWidth가 0이 아님).
+게임 화면의 SVG는 `viewBox="0 0 200 135"`로 코 아래를 잘라 얼굴 상반부만 보이고,
+그 아래 `#mouth-panel`(피부색 턱 + 빨간 입)이 seamless하게 이어짐. 폭은 CSS 변수 `--jaw` 기준.
+
+`buildMouthPanel()` — `.teeth-upper` / `.teeth-lower`에 각 14개 `<button class="tooth">` 생성 (index 0-13 위, 14-27 아래).
+flex 배치 + `--arc` CSS 변수(`translateY`)로 호형 표현 — 가운데가 `ARC_DEPTH`px만큼 돌출.
+shake/flyout 키프레임도 `--arc`를 유지해야 이빨이 튀지 않음.
+`setCharacterState()`가 `#mouth-panel[data-state]`도 갱신 → chewing 시 chomp, angry 시 rage 애니메이션.
 
 ### 게임 상태 (`state` 객체)
 
 ```js
 {
-  laminateIndex: null,   // 0-27, 매 게임마다 랜덤 설정
+  laminateSet: new Set(), // 라미네이트 3개(LAMINATE_COUNT) 인덱스, 매 게임마다 랜덤 설정
   clicksLeft: 3,
   clickedTeeth: new Set(),
   locked: false,         // 애니메이션 중 클릭 차단
@@ -54,9 +58,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `state.locked === true` → 무시
 - 이미 클릭한 이빨 → 무시
-- 라미네이트 이빨 클릭 → `laminate-fail` 클래스 + fly-out 애니메이션 + `state-angry` + 빨간 flash → 700ms 후 fail 화면
+- 라미네이트 이빨 클릭 → `laminate-fail` 클래스 + fly-out 애니메이션 + 나머지 라미네이트에 `laminate-reveal`(점선 표시) + `state-angry` + 빨간 flash → 1100ms 후 fail 화면
 - 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing` → 600ms 후 기본 복귀
-- 3번째 안전 클릭 → chewing 없이 즉시 `state-smirk` → 400ms 후 success 화면
+- 3번째 안전 클릭 → shake + 즉시 `state-smirk` → 400ms 후 success 화면
 
 ### 애니메이션
 
