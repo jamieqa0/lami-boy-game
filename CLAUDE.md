@@ -27,9 +27,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 클래스 | 표시 조건 |
 |--------|----------|
 | (없음) | 기본(권태기): 일자 눈썹 + 반쯤 감긴 눈·옆으로 돌린 시선·다크서클 + 꾹 다문 입 |
-| `state-chewing` | 볼 움직임 + 홍조, 600ms 후 기본으로 복귀 |
+| `state-chewing` | 저작운동(턱 `jaw-chew` + 아랫니 `bite` + 볼 불룩) ×3, 950ms 후 기본으로 복귀 |
 | `state-angry` | 대폭발: V자 눈썹 + 핏발 선 큰 눈(떨리는 눈동자) + 빨간 얼굴 + 김 + 핏줄 + 갈린 이가 보이는 입, 영구 유지 |
-| `state-happy` | 성공: 웃는 눈 + 활짝 웃는 입 + 홍조, 영구 유지 |
+| `state-happy` | 성공(다정 남친 변신): 웃는 눈 + 활짝 웃는 입 + 홍조, 성공 화면에 하트(`.love-marks`), 영구 유지 |
 | `state-smirk` | 한쪽 올라간 눈썹 + 비웃음 입 (현재 미사용) |
 
 `setCharacterState(stateName)` — 모든 `.character` 엘리먼트에 동시 적용
@@ -41,11 +41,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### 입 패널 (이빨)
 
 게임 화면의 SVG는 `viewBox="0 0 200 135"`로 코 아래를 잘라 얼굴 상반부만 보이고,
-그 아래 `#mouth-panel`(피부색 턱 + 빨간 입)이 seamless하게 이어짐. 폭은 CSS 변수 `--jaw` 기준.
+그 아래 `#mouth-panel`(피부색 턱)이 seamless하게 이어지고, 안에 레퍼런스 이미지처럼 크게 벌린 타원형 입 `.mouth-hole`(목구멍·혀 `.tongue`·입술)이 있음. 폭은 CSS 변수 `--jaw` 기준.
+윗니는 ∩, 아랫니는 ∪ 곡선(`arcOffset`: 가운데 0, 양끝 `ARC_DEPTH`). 잇몸은 이빨마다 `::before`로 붙어 곡선을 따라감.
 
 `buildMouthPanel()` — `.teeth-upper` / `.teeth-lower`에 각 12개(`TOOTH_COUNT`) `<button class="tooth">` 생성 (index 0-11 위, 12-23 아래).
 사람 이처럼 들쭉날쭉: 매 판 랜덤 `--tilt`(기울기)·`--h`(길이)·`--arc` 흔들림, 위치별 `--w`(`TOOTH_WIDTHS`, 앞니가 큼), 송곳니(`CANINES`)는 `.canine`으로 뾰족.
-flex 배치 + `--arc` CSS 변수(`translateY`)로 호형 표현 — 가운데가 `ARC_DEPTH`px만큼 돌출.
+flex 배치 + `--arc` CSS 변수(`translateY`)로 곡선 표현.
 tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) rotate(var(--tilt))`를 유지해야 이빨이 튀지 않음.
 `setCharacterState()`가 `#mouth-panel[data-state]`도 갱신 → chewing 시 chomp, angry 시 rage 애니메이션.
 
@@ -65,8 +66,8 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 - `state.locked === true` → 무시
 - 이미 클릭한 이빨 → 무시
 - 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(갈려서 작게 남은 원래 이) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 1700ms 후 fail 화면
-- 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing` → 600ms 후 기본 복귀
-- 3번째 안전 클릭 → shake + 즉시 `state-happy` → 400ms 후 success 화면
+- 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing`(엿별 대사) → 950ms 후 기본 복귀
+- 3번째 안전 클릭 → 마지막 엿도 씹고(950ms) → `state-happy` → 1600ms에 success 화면
 
 ### 애니메이션
 

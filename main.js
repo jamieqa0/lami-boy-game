@@ -12,41 +12,48 @@ const TOOTH_COUNT = 12;  // per row
 const TOOTH_WIDTHS = [0.82, 0.88, 0.92, 1.0, 1.08, 1.3, 1.3, 1.08, 1.0, 0.92, 0.88, 0.82];
 const CANINES = [3, 8]; // pointy teeth
 const LAMINATE_COUNT = 3;
-const ARC_DEPTH = 8;     // px, how far the middle teeth stick out
+const ARC_DEPTH = 16;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
 const YEOTS = [
   { name: '쌀엿',    light: '#fffaf0', base: '#ecdcb8', dark: '#b9a271',
-    lines: ['쌀엿이네... 담백하네', '이건 그냥 쌀엿이잖아'] },
+    lines: ['쌀엿이네... 밥 먹은 느낌', '이건 그냥 쌀엿이잖아', '쌀엿... 담백하네 (무표정)'] },
   { name: '고구마엿', light: '#d6aee3', base: '#9a62b5', dark: '#5e3a72',
-    lines: ['고구마엿? 달긴 하네...', '보라색 엿은 처음 봐'] },
+    lines: ['고구마엿? 목 막혀... 사이다 없어?', '보라색 엿은 처음 봐', '고구마엿... 달긴 하네'] },
   { name: '호박엿',   light: '#ffe08a', base: '#f5a524', dark: '#b8690d',
-    lines: ['울릉도 호박엿이야?', '호박엿... 끈적해'] },
+    lines: ['울릉도 호박엿이야?', '호박엿 주고 뒤에서 호박씨 까는 거 아니지?', '호박엿... 끈적해'] },
 ];
+// success: the bored boyfriend melts into a sweet one
 const SUCCESS_TEXTS = [
-  '오... 맛있잖아? 고마워!',
-  '엿 먹으라는 거지? 근데 맛있다',
-  '이 멀쩡하다! 하나 더 줘',
-  '쫀득쫀득하네 ㅎㅎ',
+  '나 주려고 엿 사 온 거야? 고마워 💕',
+  '요즘 내가 너무 무심했지... 미안해',
+  '주말에 맛있는 거 먹으러 가자. 내가 쏠게',
+  '역시 너밖에 없다. 사랑해',
+  '엿 먹으라는 게 이런 뜻이었어? 감동이야 😭',
+  '앞으로 엿은 너한테서만 받을게',
+  '권태기? 그게 뭔데? 먹는 거야?',
+  '이상하다... 엿보다 네 얼굴이 더 달아 보여'
 ];
 const SPEECH = {
-  idle:    ['...뭐', '...그래서?', '하아...', '...응', '어 그래'],
+  idle:    ['...뭐', '...그래서?', '하아...', '어 그래', '...(폰 보는 중)', '엿? 갑자기?'],
   chewing: ['우물우물...', '...끈적해', '이거 엿이야?', '쩝쩝'],
-  angry:   ['야!!!!!!!', '내 라미네이트!!!!', '으아아악!!!', '이게 얼마짜린데!!!'],
+  angry:   ['야!!!!!!!', '내 라미네이트!!!!', '으아아악!!!', '이게 얼마짜린데!!!', '이 엿 누가 샀어!!!'],
   smirk:   ['흥.', '이게 다야?'],
-  happy:   ['맛있다!', '오 쫀득해!'],
+  happy:   ['헤헤... 맛있다', '달달하네 ㅎㅎ'],
 };
 const FAIL_TEXTS = [
   '야!!! 100만원짜리라고!!!!',
-  '너 이거 물어내',
-  '씨— 치과 또 가야 해?!',
-  '내 라미네이트... 내 라미네이트...',
+  '이거 할부도 아직 안 끝났다고!!!',
+  '치과 선생님한테 뭐라고 설명하냐...',
+  '엿 먹으라는 게 진짜 그 뜻이었냐?!',
+  '내 라미네이트... 엿이랑 같이 떠났어...',
+  '씨— 치과 또 가야 해?!'
 ];
 
 // ── Mouth Panel ──
-// Arc offset: 0 at both ends, ARC_DEPTH in the middle
+// Arc offset: 0 in the middle, ARC_DEPTH at both ends (teeth follow the oval mouth)
 function arcOffset(i) {
   const t = (i / (TOOTH_COUNT - 1)) * 2 - 1; // -1 ~ 1
-  return Math.round((1 - t * t) * ARC_DEPTH);
+  return Math.round(t * t * ARC_DEPTH);
 }
 
 function buildMouthPanel() {
@@ -62,14 +69,14 @@ function buildMouthPanel() {
       btn.className = 'tooth';
       btn.dataset.index = index;
       btn.setAttribute('aria-label', `${row === 0 ? '윗니' : '아랫니'} ${i + 1}번`);
-      // upper teeth: middle hangs lower / lower teeth: middle rises higher
+      // upper teeth: ∩ curve (ends drop) / lower teeth: ∪ curve (ends rise)
       // human teeth are a bit crooked: random tilt, length and height per game
-      const jitter = Math.round((Math.random() - 0.5) * 4);
+      const jitter = Math.round((Math.random() - 0.5) * 2);
       const offset = (arcOffset(i) + jitter) * (row === 0 ? 1 : -1);
       btn.style.setProperty('--arc', `${offset}px`);
-      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 10).toFixed(1)}deg`);
+      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 6).toFixed(1)}deg`);
       btn.style.setProperty('--w', TOOTH_WIDTHS[i]);
-      btn.style.setProperty('--h', (0.86 + Math.random() * 0.22).toFixed(2));
+      btn.style.setProperty('--h', (0.9 + Math.random() * 0.14).toFixed(2));
       if (CANINES.includes(i)) btn.classList.add('canine');
       btn.addEventListener('click', () => onToothClick(index));
       rowEl.appendChild(btn);
@@ -198,13 +205,19 @@ function onToothClick(index) {
     shakeBtn(btn);
     const isLastClick = state.clicksLeft === 0;
     if (isLastClick) {
-      setCharacterState('happy');
-      sfx.success();
+      // chew the last yeot, then beam and move on
+      setCharacterState('chewing');
+      setSpeech(randomFrom(yeot.lines));
+      sfx.chew();
+      setTimeout(() => {
+        setCharacterState('happy');
+        sfx.success();
+      }, 950);
       setTimeout(() => {
         document.getElementById('success-text').textContent = randomFrom(SUCCESS_TEXTS);
         showScreen('success');
         state.locked = false;
-      }, 400);
+      }, 1600);
     } else {
       setCharacterState('chewing');
       setSpeech(randomFrom(yeot.lines));
@@ -212,7 +225,7 @@ function onToothClick(index) {
       setTimeout(() => {
         setCharacterState(null);
         state.locked = false;
-      }, 600);
+      }, 950); // three chews (3 × 300ms)
     }
   }
 }
