@@ -237,6 +237,7 @@ button {
 .character .mouth-smirk,
 .character .blush,
 .character .vein,
+.character .frown,
 .character .steam,
 .character .brow-happy,
 .character .eyes-happy,
@@ -256,6 +257,7 @@ button {
 .character.state-angry .mouth-angry { display: block; }
 .character.state-angry .vein { display: block; }
 .character.state-angry .steam { display: block; }
+.character.state-angry .frown { display: block; }
 /* rage: pupils tremble */
 .character .pupil { transform-box: fill-box; transform-origin: center; }
 .character.state-angry .pupil { animation: tremble 0.08s linear infinite; }
