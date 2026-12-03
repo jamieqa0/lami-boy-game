@@ -58,7 +58,7 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 
 ```js
 {
-  laminateSet: new Set(), // 라미네이트 3개(LAMINATE_COUNT) 인덱스, 매 게임마다 랜덤 설정
+  laminateSet: new Set(), // 라미네이트 5개(LAMINATE_COUNT, 성공률 약 48%) 인덱스, 매 게임마다 랜덤 설정
   clicksLeft: 3,
   clickedTeeth: new Set(),
   locked: false,         // 애니메이션 중 클릭 차단

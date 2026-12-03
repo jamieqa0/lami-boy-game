@@ -1,6 +1,6 @@
 // ── Game State ──
 const state = {
-  laminateSet: new Set(), // 3 indexes (0-27), set on game start
+  laminateSet: new Set(), // LAMINATE_COUNT indexes (0-23), set on game start
   clicksLeft: 3,
   clickedTeeth: new Set(),
   locked: false,         // true during animations
@@ -17,7 +17,7 @@ const TOOTH_SHAPE = {
   upper: { central: [1.25, 1.1], lateral: [0.95, 1.0], canine: [0.95, 1.08], premolar: [0.92, 0.9], molar: [1.05, 0.82] },
   lower: { central: [0.9, 1.0], lateral: [0.92, 1.0], canine: [0.95, 1.08], premolar: [0.98, 0.9], molar: [1.15, 0.82] },
 };
-const LAMINATE_COUNT = 3;
+const LAMINATE_COUNT = 5; // 24 teeth, 3 tries → ~48% to win
 const ARC_DEPTH = 11;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
 const YEOTS = [
