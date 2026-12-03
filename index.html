@@ -4,12 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>라미네이트 남친 게임</title>
+  <meta name="description" content="남친이 라미네이트를 했다. 어느 이빨인지는 모른다. 엿을 먹여보자.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="screen-start">
 
+  <button id="btn-sound" type="button" aria-label="소리 끄기">🔊</button>
+
   <!-- 시작 화면 -->
   <section id="screen-start">
+    <p class="tag">🍬 엿 먹이기 시뮬레이터</p>
+    <h1 class="title">라미네이트<br><span>남친 게임</span></h1>
     <div class="character-wrap">
       <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
   <!-- 얼굴 베이스 -->
@@ -69,17 +77,20 @@
 </svg>
     </div>
     <p class="intro-text">남자친구가 라미네이트를 했대...<br>어느 이빨인지는 모르지만<br>엿이나 한번 먹여볼까?</p>
-    <button id="btn-start">엿 드시겠어요?</button>
+    <button id="btn-start" class="btn-primary">엿 드시겠어요?</button>
+    <p class="rule">이빨 28개 중 <b>3개</b>가 라미네이트 · 엿은 <b>3번</b></p>
   </section>
 
   <!-- 게임 화면 -->
   <section id="screen-game">
     <div class="hud">
+      <span class="hud-label">남은 엿</span>
       <span class="chance" data-index="0">🍬</span>
       <span class="chance" data-index="1">🍬</span>
       <span class="chance" data-index="2">🍬</span>
     </div>
     <div class="character-wrap">
+      <p id="speech" class="speech" aria-live="polite">...뭘 봐</p>
       <svg class="character" viewBox="0 0 200 135" xmlns="http://www.w3.org/2000/svg" width="180">
   <!-- 얼굴 베이스 -->
   <circle cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
@@ -141,6 +152,7 @@
       <div class="teeth-row teeth-upper"></div>
       <div class="teeth-row teeth-lower"></div>
     </div>
+    <p class="hint">라미네이트를 피해서 이빨에 엿을 붙여봐!</p>
   </section>
 
   <!-- 성공 화면 -->
@@ -203,8 +215,9 @@
   </g>
 </svg>
     </div>
+    <h2 class="result-title success">성공! 🎉</h2>
     <p id="success-text" class="result-text"></p>
-    <button class="btn-replay">다시 하기</button>
+    <button class="btn-replay btn-primary">한 판 더</button>
   </section>
 
   <!-- 실패 화면 -->
@@ -267,11 +280,13 @@
   </g>
 </svg>
     </div>
+    <h2 class="result-title fail">실패 💥</h2>
     <p id="fail-text" class="result-text"></p>
-    <button class="btn-replay">다시 하기</button>
+    <button class="btn-replay btn-primary">다시 도전</button>
   </section>
 
   <div id="flash-overlay"></div>
+  <script src="sound.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

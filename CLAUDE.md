@@ -72,6 +72,19 @@ shake/flyout 키프레임도 `--arc`를 유지해야 이빨이 튀지 않음.
 - `void btn.offsetWidth` — reflow 강제로 같은 애니메이션 재트리거 시 필요
 - `state.locked` — 애니메이션이 완전히 끝날 때까지 클릭 차단
 
+### 효과음 (`sound.js`)
+
+Web Audio API로 소리를 직접 합성 (오디오 파일 없음). 전역 `sfx` — `tap/start/chew/pop/fail/success`, `toggleMute()/isMuted()` (localStorage `lami-muted`).
+`main.js`보다 먼저 로드. AudioContext는 첫 재생 때 만들어지므로 첫 호출은 클릭 핸들러 안에서 해야 함.
+
+### 말풍선
+
+게임 화면 `#speech` — `setCharacterState()`가 `SPEECH[state]`에서 랜덤 대사를 골라 표시.
+
+### 배포
+
+GitHub Pages (main 브랜치 루트): https://jamieqa0.github.io/lami-boy-game/ — main에 푸시하면 반영.
+
 ### HUD
 
 `.chance[data-index]` 스팬 3개 — `state.clicksLeft`에 따라 `.used` 클래스 토글 (opacity 감소).

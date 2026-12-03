@@ -16,6 +16,12 @@ const SUCCESS_TEXTS = [
   '어디서 엿을 사온 거야 진짜',
   '...맛은 있었거든',
 ];
+const SPEECH = {
+  idle:    ['...뭘 봐', '왜 자꾸 쳐다봐', '...뭐'],
+  chewing: ['우물우물...', '...끈적해', '이거 엿이야?', '쩝쩝'],
+  angry:   ['야!!!!!', '내 이!!!'],
+  smirk:   ['흥.', '이게 다야?'],
+};
 const FAIL_TEXTS = [
   '야!!! 100만원짜리라고!!!!',
   '너 이거 물어내',
@@ -63,6 +69,17 @@ function setCharacterState(stateName) {
     el.setAttribute('class', stateName ? `character state-${stateName}` : 'character');
   });
   document.getElementById('mouth-panel').dataset.state = stateName || '';
+  setSpeech(randomFrom(SPEECH[stateName || 'idle']));
+}
+
+// ── Speech bubble ──
+function setSpeech(text) {
+  const el = document.getElementById('speech');
+  el.textContent = text;
+  // restart the pop-in animation
+  el.classList.add('bump');
+  void el.offsetWidth;
+  el.classList.remove('bump');
 }
 
 // ── HUD Update ──
@@ -93,7 +110,24 @@ function startGame() {
 }
 
 // ── Wire start button ──
-document.getElementById('btn-start').addEventListener('click', startGame);
+document.getElementById('btn-start').addEventListener('click', () => {
+  sfx.start();
+  startGame();
+});
+
+// ── Sound toggle ──
+const soundBtn = document.getElementById('btn-sound');
+function renderSoundBtn() {
+  const muted = sfx.isMuted();
+  soundBtn.textContent = muted ? '🔇' : '🔊';
+  soundBtn.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
+}
+soundBtn.addEventListener('click', () => {
+  sfx.toggleMute();
+  renderSoundBtn();
+  sfx.tap();
+});
+renderSoundBtn();
 
 // ── Tooth Click Handler ──
 function onToothClick(index) {
@@ -113,6 +147,8 @@ function onToothClick(index) {
       if (i !== index) document.querySelector(`.tooth[data-index="${i}"]`).classList.add('laminate-reveal');
     });
     setCharacterState('angry');
+    sfx.pop();
+    sfx.fail();
     flashScreen();
     setTimeout(() => {
       document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
@@ -129,6 +165,7 @@ function onToothClick(index) {
     const isLastClick = state.clicksLeft === 0;
     if (isLastClick) {
       setCharacterState('smirk');
+      sfx.success();
       setTimeout(() => {
         document.getElementById('success-text').textContent = randomFrom(SUCCESS_TEXTS);
         showScreen('success');
@@ -136,6 +173,7 @@ function onToothClick(index) {
       }, 400);
     } else {
       setCharacterState('chewing');
+      sfx.chew();
       setTimeout(() => {
         setCharacterState(null);
         state.locked = false;
@@ -146,7 +184,10 @@ function onToothClick(index) {
 
 // ── Replay ──
 document.querySelectorAll('.btn-replay').forEach(btn => {
-  btn.addEventListener('click', () => { setCharacterState(null); showScreen('start'); });
+  btn.addEventListener('click', () => {
+    sfx.tap();
+    startGame();
+  });
 });
 
 // ── Animation Helpers ──
