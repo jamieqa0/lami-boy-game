@@ -189,27 +189,31 @@ function onToothClick(index) {
 
   if (state.laminateSet.has(index)) {
     // ── FAIL PATH ──
-    // the yeot sticks to the laminate and rips the shell off, leaving the small ground-down tooth
-    paintYeot(btn, YEOTS[state.clicksLeft - 1]);
-    pullTooth(btn);
-    // show where the other laminates were
-    state.laminateSet.forEach(i => {
-      if (i !== index) document.querySelector(`.tooth[data-index="${i}"]`).classList.add('laminate-reveal');
-    });
-    setCharacterState('angry');
-    document.body.classList.add('rage');
-    sfx.pop();
-    sfx.fail();
-    flashScreen();
+    // the yeot sticks to the laminate, holds for a beat, then rips the shell off with it
+    stickYeot(btn, YEOTS[state.clicksLeft - 1]);
+    btn.classList.add('stuck');
+    setSpeech('...어? 잠깐');
+    setTimeout(() => {
+      pullTooth(btn);
+      // show where the other laminates were
+      state.laminateSet.forEach(i => {
+        if (i !== index) document.querySelector(`.tooth[data-index="${i}"]`).classList.add('laminate-reveal');
+      });
+      setCharacterState('angry');
+      document.body.classList.add('rage');
+      sfx.pop();
+      sfx.fail();
+      flashScreen();
+    }, 400);
     setTimeout(() => {
       document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
       showScreen('fail');
       state.locked = false;
-    }, 1700); // let the rage play out
+    }, 2100); // let the rage play out
   } else {
     // ── SAFE PATH ──
     const yeot = YEOTS[state.clicksLeft - 1];
-    paintYeot(btn, yeot);
+    stickYeot(btn, yeot);
     btn.classList.add('clicked');
     state.clicksLeft -= 1;
     updateHud();
@@ -259,9 +263,19 @@ function shakeBtn(btn) {
 }
 
 // clone the tooth as the laminate shell, fly it away with the yeot on it; the slot shows the ground-down tooth
+// put a sticky piece of yeot on the tooth (near the biting edge)
+function stickYeot(btn, yeot) {
+  const blob = document.createElement('span');
+  blob.className = 'yeot-blob';
+  paintYeot(blob, yeot);
+  const lower = btn.closest('.teeth-lower') !== null;
+  blob.style[lower ? 'top' : 'bottom'] = '8%';
+  btn.appendChild(blob);
+}
+
 function pullTooth(btn) {
   const rect = btn.getBoundingClientRect();
-  const flying = btn.cloneNode(false);
+  const flying = btn.cloneNode(true); // keeps the yeot stuck to the shell
   flying.className = `${btn.className} flying-tooth`;
   flying.removeAttribute('data-index');
   flying.setAttribute('aria-hidden', 'true');
@@ -270,8 +284,11 @@ function pullTooth(btn) {
     left: `${rect.left}px`, top: `${rect.top}px`,
     width: `${rect.width}px`, height: `${rect.height}px`,
   });
+  flying.classList.remove('stuck');
   document.body.appendChild(flying);
-  flying.addEventListener('animationend', () => flying.remove(), { once: true });
+  flying.addEventListener('animationend', e => { if (e.target === flying) flying.remove(); });
+  btn.classList.remove('stuck');
+  btn.querySelector('.yeot-blob')?.remove();
   btn.classList.add('laminate-fail');
 }
 

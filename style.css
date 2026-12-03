@@ -567,13 +567,7 @@ body.rage .speech {
 .tooth:focus-visible { outline: 3px solid var(--candy); outline-offset: 1px; }
 
 /* yeot stuck on a safe tooth */
-.tooth.clicked {
-  cursor: default;
-  border-color: var(--y-dark, #8a5a17);
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px),
-    linear-gradient(180deg, var(--y-light, #f2c26b), var(--y-base, var(--yeot)));
-}
+.tooth.clicked { cursor: default; }
 
 /* laminate came off: only the small ground-down original tooth is left */
 .tooth.laminate-fail {
@@ -615,12 +609,9 @@ body.rage .speech {
   position: fixed;
   z-index: 60;
   pointer-events: none;
-  border: 2px solid #9c8f8f;
-  background: linear-gradient(180deg, #fff 0 45%, var(--y-base, var(--yeot)) 45% 100%);
+  border: 1.5px solid #d2c7c9;
+  background: linear-gradient(90deg, #e4dde0 0%, #fff 28%, #fff 62%, #e8e2e4 100%);
   animation: yank 0.75s cubic-bezier(.5, -0.4, .7, 1) forwards;
-}
-.teeth-lower .flying-tooth, .flying-tooth[aria-label^="아랫니"] {
-  background: linear-gradient(0deg, #fff 0 45%, var(--y-base, var(--yeot)) 45% 100%);
 }
 @keyframes yank {
   0%   { transform: translateY(var(--arc)) rotate(var(--tilt)); }
@@ -658,7 +649,7 @@ body.rage .speech {
   border: 1.5px solid #d2c7c9;
   box-shadow: inset 0 -3px 3px -1px rgba(120, 90, 100, 0.18);
 }
-.teeth-lower .tooth:not(.clicked) {
+.teeth-lower .tooth {
   background: linear-gradient(90deg, #e4dde0 0%, #fff 28%, #fff 62%, #e8e2e4 100%);
 }
 .teeth-lower .tooth {
@@ -695,3 +686,51 @@ body.rage .speech {
 .teeth-lower .tooth.t-premolar,
 .teeth-lower .tooth.t-molar    { border-radius: 12px 12px 3px 3px; }
 .mouth-hole { background: radial-gradient(ellipse at 50% 45%, #5a1020 0%, #8e1d2e 60%, #b0283a 100%); }
+
+/* ── Yeot stuck on a tooth ── */
+.yeot-blob {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  width: 300%;
+  height: 88%;
+  transform: translateX(-50%) rotate(-8deg);
+  border-radius: 999px;
+  border: 2px solid var(--y-dark, #8a5a17);
+  /* a chunk of 가락엿: twisted stripes + gloss, same look as the HUD sticks */
+  background:
+    radial-gradient(ellipse 18% 22% at 28% 30%, rgba(255, 255, 255, 0.85), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.4) 0 3px, transparent 3px 9px),
+    linear-gradient(180deg, var(--y-light, #f2c26b) 0%, var(--y-base, var(--yeot)) 60%, var(--y-dark, #b97a26) 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  animation: splat 0.25s cubic-bezier(.2, 1.6, .4, 1);
+  pointer-events: none;
+}
+/* a sticky drip hanging off the yeot */
+.yeot-blob::after {
+  content: '';
+  position: absolute;
+  left: 60%;
+  width: 14%;
+  height: 80%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, var(--y-base, var(--yeot)), var(--y-light, #f2c26b));
+  border: 1.5px solid var(--y-dark, #8a5a17);
+  border-top: none;
+}
+.teeth-upper .yeot-blob::after,
+.flying-tooth .yeot-blob::after { top: 78%; }
+.teeth-lower .yeot-blob::after { bottom: 78%; top: auto; border-radius: 50% 50% 0 0; border-top: 1.5px solid var(--y-dark, #8a5a17); border-bottom: none; }
+@keyframes splat {
+  from { transform: translateX(-50%) scale(0.2) rotate(-8deg); }
+  to   { transform: translateX(-50%) scale(1) rotate(-8deg); }
+}
+/* a tooth with yeot sits above its neighbors so the chunk is not hidden */
+.tooth.clicked, .tooth.stuck { z-index: 3; }
+/* the laminate holds on for a moment before it gives way */
+.tooth.stuck { animation: tug 0.4s ease-in-out; }
+@keyframes tug {
+  0%, 100% { transform: translateY(var(--arc)) rotate(var(--tilt)); }
+  30%      { transform: translateY(calc(var(--arc) - 3px)) rotate(calc(var(--tilt) - 4deg)); }
+  65%      { transform: translateY(calc(var(--arc) - 5px)) rotate(calc(var(--tilt) + 4deg)); }
+}

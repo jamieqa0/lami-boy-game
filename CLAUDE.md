@@ -78,7 +78,8 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 ### 엿 3종
 
 `YEOTS` — 쌀엿/고구마엿/호박엿. HUD 오른쪽부터 소모(`YEOTS[state.clicksLeft - 1]`가 다음 엿).
-`paintYeot(el, yeot)`가 `--y-light/--y-base/--y-dark` CSS 변수를 심어 HUD 막대·붙은 이빨·날아가는 이빨 색을 정함.
+`paintYeot(el, yeot)`가 `--y-light/--y-base/--y-dark` CSS 변수를 심어 색을 정함 (HUD 막대, 이에 붙는 엿 덩어리).
+`stickYeot(btn, yeot)` — 이빨 안에 `.yeot-blob`(가락엿 덩어리 + 늘어진 방울)을 붙임. 이 색은 안 바뀜. 라미네이트면 `.stuck`으로 잠깐 버티다 400ms 뒤 `pullTooth()`가 엿 붙은 채로 껍데기를 뽑아 날림(`cloneNode(true)`).
 
 ### 효과음 (`sound.js`)
 
