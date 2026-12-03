@@ -2,35 +2,35 @@
 const VOICE_LINES = {
   "idle": [
     {
-      "src": "voice/da86b0e1dd.mp3",
+      "src": "voice/e75c687d09.mp3",
       "text": "그래서?"
     },
     {
-      "src": "voice/01ab564f0b.mp3",
+      "src": "voice/edfaa96519.mp3",
       "text": "흠."
     },
     {
-      "src": "voice/9a907e983e.mp3",
+      "src": "voice/18bc82b298.mp3",
       "text": "결론은?"
     }
   ],
   "chew": [
     {
-      "src": "voice/1c60d99ab4.mp3",
+      "src": "voice/3356a8a95f.mp3",
       "text": "냠냠."
     },
     {
-      "src": "voice/9714f4a045.mp3",
+      "src": "voice/c3c3f4b0b4.mp3",
       "text": "쩝쩝."
     },
     {
-      "src": "voice/c6b2e9c0f8.mp3",
+      "src": "voice/1182b36e67.mp3",
       "text": "얌냠냠."
     }
   ],
   "puzzled": [
     {
-      "src": "voice/286cb64aca.mp3",
+      "src": "voice/440025a535.mp3",
       "text": "으음?"
     }
   ],
@@ -50,39 +50,39 @@ const VOICE_LINES = {
   ],
   "yay": [
     {
-      "src": "voice/47b60eff0d.mp3",
+      "src": "voice/99b285a37e.mp3",
       "text": "오오!"
     },
     {
-      "src": "voice/053aabeb4d.mp3",
+      "src": "voice/0ee72ad1dc.mp3",
       "text": "와!"
     }
   ],
   "win": [
     {
-      "src": "voice/f8bae005e6.mp3",
+      "src": "voice/f4cdd33b5b.mp3",
       "text": "고마워, 자기야!"
     },
     {
-      "src": "voice/bf4d9b80ba.mp3",
+      "src": "voice/23d728e696.mp3",
       "text": "자기 최고!"
     },
     {
-      "src": "voice/093baa2bca.mp3",
+      "src": "voice/fee1a1b99d.mp3",
       "text": "사랑해, 자기야."
     }
   ],
   "lose": [
     {
-      "src": "voice/053a777878.mp3",
+      "src": "voice/950ed8e74a.mp3",
       "text": "견적 나왔다."
     },
     {
-      "src": "voice/f4101b8871.mp3",
+      "src": "voice/479ad72faf.mp3",
       "text": "정산해."
     },
     {
-      "src": "voice/33de690689.mp3",
+      "src": "voice/96e6232dd3.mp3",
       "text": "내 120만 원!"
     }
   ]

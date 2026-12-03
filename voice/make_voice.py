@@ -13,14 +13,14 @@ GAME = sys.argv[1]
 VOICE_NAME = 'ko-KR-HyunsuMultilingualNeural'
 OUT = os.path.join(GAME, 'voice')
 
-PROSODY = {  # low and blunt (무뚝뚝) overall
-    'idle':    dict(rate='-10%', pitch='-25Hz'),
-    'chew':    dict(rate='-5%',  pitch='-22Hz'),
-    'puzzled': dict(rate='-10%', pitch='-5Hz'),   # the game raises the pitch while it plays (으응↗)
+PROSODY = {  # normal pitch, flat delivery (무뚝뚝)
+    'idle':    dict(rate='-8%',  pitch='+0Hz'),
+    'chew':    dict(rate='-5%',  pitch='+0Hz'),
+    'puzzled': dict(rate='-10%', pitch='+0Hz'),   # the game raises the pitch while it plays (으음↗)
     'rage':    dict(rate='+20%', pitch='+10Hz', volume='+20%'),  # the scream stays high
-    'yay':     dict(rate='+0%',  pitch='-12Hz'),
-    'win':     dict(rate='-5%',  pitch='-18Hz'),
-    'lose':    dict(rate='+0%',  pitch='-22Hz', volume='+10%'),
+    'yay':     dict(rate='+0%',  pitch='+0Hz'),
+    'win':     dict(rate='-5%',  pitch='+0Hz'),
+    'lose':    dict(rate='+0%',  pitch='+0Hz', volume='+10%'),
 }
 
 LINES = {
