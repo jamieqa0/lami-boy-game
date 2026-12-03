@@ -89,7 +89,7 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 
 Web Audio API로 소리를 직접 합성 (오디오 파일 없음). 전역 `sfx` — `tap/start/chew/pop/fail/success/stick/glint/boom/fanfare`, `toggleMute()/isMuted()` (localStorage `lami-muted`).
 `sfx.buzz(name)` — 진동 (`navigator.vibrate`, 안드로이드만).
-`sfx.voice(mood)` — 남친 목소리: 말풍선 대사는 읽지 않고, 순간마다 짧은 한마디만 랜덤 재생 (`voice/*.mp3`, `voice/voice.js`의 `VOICE_LINES = { mood: [{src,text}] }`; mood = idle/chew/puzzled/rage/yay/win/lose). 파일은 `voice/make_voice.py`(edge-tts, ko-KR-InJoonNeural 남자 음성)로 만들고, 대사를 바꾸면 다시 실행. Web Audio로 재생(iOS 타이머 재생 대응). 못 불러오면 조용히 넘어감(시스템 TTS는 여자 목소리라 안 씀). 배포 후 캐시 때문에 옛 파일이 남지 않게 index.html의 `?v=` 값을 바꿀 것.
+`sfx.voice(mood)` — 남친 목소리: 말풍선 대사는 읽지 않고, 순간마다 짧은 한마디만 랜덤 재생 (`voice/*.mp3`, `voice/voice.js`의 `VOICE_LINES = { mood: [{src,text}] }`; mood = idle/chew/puzzled/rage/yay/win/lose). 파일은 `voice/make_voice.py`(edge-tts, ko-KR-HyunsuMultilingualNeural 남자 음성, 낮고 무뚝뚝하게·비명만 높게)로 만들고, 대사를 바꾸면 다시 실행. Web Audio로 재생(iOS 타이머 재생 대응). 못 불러오면 조용히 넘어감(시스템 TTS는 여자 목소리라 안 씀). 배포 후 캐시 때문에 옛 파일이 남지 않게 index.html의 `?v=` 값을 바꿀 것.
 `sfx.music(name)` / `sfx.stopMusic()` — 합성 루프 음악 intro/win/lose. `showScreen()`이 화면별로 틀고 끔. 인트로는 로드 때 걸어 두고 첫 터치·키 입력 때 `sfx.unlock()`으로 재생 시작(브라우저 자동재생 제한), 게임 중엔 작게 계속. 음소거 시 소리·진동·목소리·음악 모두 꺼짐.
 
 ### 말풍선
