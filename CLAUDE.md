@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-라미네이트 남친 게임 — 브라우저 미니게임. 빌드 없음, 프레임워크 없음, 의존성 없음.
+라미보이게임(lami-boy-game) — 라미네이트 남친 브라우저 미니게임. 빌드 없음, 프레임워크 없음, 의존성 없음.
 `index.html`을 브라우저에서 직접 열어 실행.
 
 스펙: `docs/superpowers/specs/`, 구현 플랜: `docs/superpowers/plans/`
@@ -32,6 +32,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `state-smirk` | 한쪽 올라간 눈썹 + 비웃음 입, 영구 유지 |
 
 `setCharacterState(stateName)` — 모든 `.character` 엘리먼트에 동시 적용
+
+주의:
+- SVG 클래스는 `setAttribute('class', ...)`로 바꿀 것. SVG의 `el.className = ...` 대입은 무시돼 표정이 안 바뀜.
+- 표정 레이어에 인라인 `style="display:none"`을 넣지 말 것. 기본 숨김은 CSS가 하고, 인라인 스타일은 `.state-*` 규칙보다 우선해 레이어가 안 켜짐.
 
 ### 입 패널 (이빨)
 
