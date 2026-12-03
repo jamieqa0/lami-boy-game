@@ -29,37 +29,52 @@
   </g>
   <!-- 얼굴 베이스 -->
   <circle class="face" cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
-  <!-- 머리카락 (앞머리 내린 갈색 헤어) -->
+  <!-- 머리카락 (검은 머리, 옆으로 쓸어 넘긴 앞머리 — 레퍼런스 이미지 기준) -->
   <g class="hair">
-    <path d="M13,98 C6,38 52,4 102,6 C152,4 196,40 187,98 C184,84 180,74 174,66 C166,52 150,46 136,50 C126,38 106,36 94,46 C80,36 58,40 50,54 C38,58 28,70 24,84 C20,88 16,92 13,98 Z" fill="#4a3226" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M60,22 Q90,10 124,16" stroke="#7a5640" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
-    <path d="M94,46 Q100,30 112,24" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M15,96 C10,62 20,32 44,20 L50,8 L64,15 C80,6 96,3 110,7 L122,1 L129,13 C150,13 171,27 181,49 L191,52 L185,62 C188,72 188,84 186,96 L179,86 L175,69 L163,64 L152,52 L147,62 L130,47 L124,58 L106,45 L98,57 L82,47 L72,57 L58,49 L46,63 L32,59 L25,76 L21,90 Z" fill="#1f1b21" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#55505a" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M58,24 Q86,26 100,44"/>
+      <path d="M104,14 Q126,22 136,42"/>
+      <path d="M146,22 Q164,34 168,54"/>
+    </g>
   </g>
   <!-- 코 -->
   <path class="nose" d="M100,100 Q94,114 103,117" stroke="#c98a55" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-  <!-- 눈썹 (기본: 찌푸림) -->
+  <!-- 눈썹 (기본: 권태기, 무심한 일자) -->
   <g class="brow-default brow-chewing">
-    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
-    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <path d="M54,70 Q68,67 82,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M118,70 Q132,67 146,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <!-- 눈썹 (분노: V자로 치솟음) -->
   <g class="brow-angry brow-smirk">
-    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48,58 L86,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M152,58 L114,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
   </g>
 
-  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 권태 눈, 시선은 옆으로) -->
   <g class="eyes-default eyes-chewing eyes-smirk">
-    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
-    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="75" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <ellipse cx="125" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <circle cx="81" cy="98" r="5.5" fill="#2b1d2a"/>
+    <circle cx="131" cy="98" r="5.5" fill="#2b1d2a"/>
+    <path d="M60,96 Q75,83 90,96 Z" fill="#ffe0b2"/>
+    <path d="M110,96 Q125,83 140,96 Z" fill="#ffe0b2"/>
+    <path d="M61,96 L89,95" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M111,95 L139,96" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M65,108 Q75,112 85,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M115,108 Q125,112 135,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <!-- 눈 (분노: 핏발 선 큰 눈, 점 같은 눈동자) -->
   <g class="eyes-angry">
-    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="75" cy="95" r="7" fill="#333"/>
-    <circle cx="125" cy="95" r="7" fill="#333"/>
+    <circle cx="73" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <circle cx="127" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <g stroke="#e53935" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M58,92 l6,1 l3,-3"/><path d="M60,102 l6,-2 l2,3"/><path d="M88,90 l-6,2 l-2,-3"/>
+      <path d="M142,92 l-6,1 l-3,-3"/><path d="M140,102 l-6,-2 l-2,3"/><path d="M112,90 l6,2 l2,-3"/>
+    </g>
+    <circle class="pupil" cx="73" cy="95" r="3.5" fill="#2b1d2a"/>
+    <circle class="pupil" cx="127" cy="95" r="3.5" fill="#2b1d2a"/>
   </g>
 
   <!-- 입 (기본: 꾹 다문) -->
@@ -73,10 +88,28 @@
   <!-- 입 (분노: 크게 벌린 화남) -->
   <g class="mouth-angry">
     <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+    <path d="M72,131 L128,131 L124,137 L76,137 Z" fill="#fff"/>
+    <rect x="95" y="130.5" width="9" height="7" fill="#2a0509"/>
+    <rect x="97" y="130.5" width="5" height="3.5" rx="1" fill="#e2d3ab"/>
   </g>
   <!-- 입 (비웃음: 한쪽만 올라간) -->
   <g class="mouth-smirk">
     <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈썹/눈/입 (기쁨: 성공) -->
+  <g class="brow-happy">
+    <path d="M55,66 Q68,58 81,64" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M119,64 Q132,58 145,66" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="eyes-happy">
+    <path d="M63,99 Q75,85 87,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M113,99 Q125,85 137,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="mouth-happy">
+    <path d="M68,127 Q100,162 132,127 Z" fill="#c62828" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M73,129 L127,129 L123,137 L77,137 Z" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="12" ry="5" fill="#ff8a8a"/>
   </g>
 
   <!-- 볼 홍조 (씹는중에만) -->
@@ -96,7 +129,7 @@
   </g>
 </svg>
     </div>
-    <p class="intro-text">남친이 이 3개에 라미네이트를 했대.<br>어느 이인지는 아무도 몰라...<br><b>라미네이트는 피해서 엿을 먹여보자!</b></p>
+    <p class="intro-text">남친이 라미네이트를 했대.<br>어느 이인지는 아무도 몰라...<br><b>라미네이트는 피해서 엿을 먹여보자!</b></p>
     <button id="btn-start" class="btn-primary">엿 드시겠어요?</button>
     <p class="rule">챙겨 온 엿은 쌀엿, 고구마엿, 호박엿 딱 세 개</p>
   </section>
@@ -122,37 +155,52 @@
   </g>
   <!-- 얼굴 베이스 -->
   <circle class="face" cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
-  <!-- 머리카락 (앞머리 내린 갈색 헤어) -->
+  <!-- 머리카락 (검은 머리, 옆으로 쓸어 넘긴 앞머리 — 레퍼런스 이미지 기준) -->
   <g class="hair">
-    <path d="M13,98 C6,38 52,4 102,6 C152,4 196,40 187,98 C184,84 180,74 174,66 C166,52 150,46 136,50 C126,38 106,36 94,46 C80,36 58,40 50,54 C38,58 28,70 24,84 C20,88 16,92 13,98 Z" fill="#4a3226" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M60,22 Q90,10 124,16" stroke="#7a5640" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
-    <path d="M94,46 Q100,30 112,24" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M15,96 C10,62 20,32 44,20 L50,8 L64,15 C80,6 96,3 110,7 L122,1 L129,13 C150,13 171,27 181,49 L191,52 L185,62 C188,72 188,84 186,96 L179,86 L175,69 L163,64 L152,52 L147,62 L130,47 L124,58 L106,45 L98,57 L82,47 L72,57 L58,49 L46,63 L32,59 L25,76 L21,90 Z" fill="#1f1b21" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#55505a" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M58,24 Q86,26 100,44"/>
+      <path d="M104,14 Q126,22 136,42"/>
+      <path d="M146,22 Q164,34 168,54"/>
+    </g>
   </g>
   <!-- 코 -->
   <path class="nose" d="M100,100 Q94,114 103,117" stroke="#c98a55" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-  <!-- 눈썹 (기본: 찌푸림) -->
+  <!-- 눈썹 (기본: 권태기, 무심한 일자) -->
   <g class="brow-default brow-chewing">
-    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
-    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <path d="M54,70 Q68,67 82,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M118,70 Q132,67 146,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <!-- 눈썹 (분노: V자로 치솟음) -->
   <g class="brow-angry brow-smirk">
-    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48,58 L86,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M152,58 L114,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
   </g>
 
-  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 권태 눈, 시선은 옆으로) -->
   <g class="eyes-default eyes-chewing eyes-smirk">
-    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
-    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="75" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <ellipse cx="125" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <circle cx="81" cy="98" r="5.5" fill="#2b1d2a"/>
+    <circle cx="131" cy="98" r="5.5" fill="#2b1d2a"/>
+    <path d="M60,96 Q75,83 90,96 Z" fill="#ffe0b2"/>
+    <path d="M110,96 Q125,83 140,96 Z" fill="#ffe0b2"/>
+    <path d="M61,96 L89,95" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M111,95 L139,96" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M65,108 Q75,112 85,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M115,108 Q125,112 135,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <!-- 눈 (분노: 핏발 선 큰 눈, 점 같은 눈동자) -->
   <g class="eyes-angry">
-    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="75" cy="95" r="7" fill="#333"/>
-    <circle cx="125" cy="95" r="7" fill="#333"/>
+    <circle cx="73" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <circle cx="127" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <g stroke="#e53935" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M58,92 l6,1 l3,-3"/><path d="M60,102 l6,-2 l2,3"/><path d="M88,90 l-6,2 l-2,-3"/>
+      <path d="M142,92 l-6,1 l-3,-3"/><path d="M140,102 l-6,-2 l-2,3"/><path d="M112,90 l6,2 l2,-3"/>
+    </g>
+    <circle class="pupil" cx="73" cy="95" r="3.5" fill="#2b1d2a"/>
+    <circle class="pupil" cx="127" cy="95" r="3.5" fill="#2b1d2a"/>
   </g>
 
   <!-- 입 (기본: 꾹 다문) -->
@@ -166,10 +214,28 @@
   <!-- 입 (분노: 크게 벌린 화남) -->
   <g class="mouth-angry">
     <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+    <path d="M72,131 L128,131 L124,137 L76,137 Z" fill="#fff"/>
+    <rect x="95" y="130.5" width="9" height="7" fill="#2a0509"/>
+    <rect x="97" y="130.5" width="5" height="3.5" rx="1" fill="#e2d3ab"/>
   </g>
   <!-- 입 (비웃음: 한쪽만 올라간) -->
   <g class="mouth-smirk">
     <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈썹/눈/입 (기쁨: 성공) -->
+  <g class="brow-happy">
+    <path d="M55,66 Q68,58 81,64" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M119,64 Q132,58 145,66" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="eyes-happy">
+    <path d="M63,99 Q75,85 87,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M113,99 Q125,85 137,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="mouth-happy">
+    <path d="M68,127 Q100,162 132,127 Z" fill="#c62828" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M73,129 L127,129 L123,137 L77,137 Z" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="12" ry="5" fill="#ff8a8a"/>
   </g>
 
   <!-- 볼 홍조 (씹는중에만) -->
@@ -193,11 +259,13 @@
       <div class="teeth-row teeth-upper"></div>
       <div class="teeth-row teeth-lower"></div>
     </div>
-    <p class="hint"><b>어느 이에 엿을 붙여볼까?</b><br>라미네이트한 이에 붙으면 쑥 빠진다</p>
+    <p class="hint"><b>어느 이에 엿을 붙여볼까?</b><br>라미네이트한 이에 붙으면 떨어져 나간다</p>
   </section>
 
   <!-- 성공 화면 -->
   <section id="screen-success">
+    <h2 class="result-title success">미션 성공! 🎉</h2>
+    <p class="result-sub">라미네이트 하나 안 떨어지고 엿 3개를 다 먹였다</p>
     <div class="character-wrap">
       <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
   <!-- 귀 -->
@@ -209,37 +277,52 @@
   </g>
   <!-- 얼굴 베이스 -->
   <circle class="face" cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
-  <!-- 머리카락 (앞머리 내린 갈색 헤어) -->
+  <!-- 머리카락 (검은 머리, 옆으로 쓸어 넘긴 앞머리 — 레퍼런스 이미지 기준) -->
   <g class="hair">
-    <path d="M13,98 C6,38 52,4 102,6 C152,4 196,40 187,98 C184,84 180,74 174,66 C166,52 150,46 136,50 C126,38 106,36 94,46 C80,36 58,40 50,54 C38,58 28,70 24,84 C20,88 16,92 13,98 Z" fill="#4a3226" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M60,22 Q90,10 124,16" stroke="#7a5640" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
-    <path d="M94,46 Q100,30 112,24" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M15,96 C10,62 20,32 44,20 L50,8 L64,15 C80,6 96,3 110,7 L122,1 L129,13 C150,13 171,27 181,49 L191,52 L185,62 C188,72 188,84 186,96 L179,86 L175,69 L163,64 L152,52 L147,62 L130,47 L124,58 L106,45 L98,57 L82,47 L72,57 L58,49 L46,63 L32,59 L25,76 L21,90 Z" fill="#1f1b21" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#55505a" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M58,24 Q86,26 100,44"/>
+      <path d="M104,14 Q126,22 136,42"/>
+      <path d="M146,22 Q164,34 168,54"/>
+    </g>
   </g>
   <!-- 코 -->
   <path class="nose" d="M100,100 Q94,114 103,117" stroke="#c98a55" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-  <!-- 눈썹 (기본: 찌푸림) -->
+  <!-- 눈썹 (기본: 권태기, 무심한 일자) -->
   <g class="brow-default brow-chewing">
-    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
-    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <path d="M54,70 Q68,67 82,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M118,70 Q132,67 146,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <!-- 눈썹 (분노: V자로 치솟음) -->
   <g class="brow-angry brow-smirk">
-    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48,58 L86,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M152,58 L114,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
   </g>
 
-  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 권태 눈, 시선은 옆으로) -->
   <g class="eyes-default eyes-chewing eyes-smirk">
-    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
-    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="75" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <ellipse cx="125" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <circle cx="81" cy="98" r="5.5" fill="#2b1d2a"/>
+    <circle cx="131" cy="98" r="5.5" fill="#2b1d2a"/>
+    <path d="M60,96 Q75,83 90,96 Z" fill="#ffe0b2"/>
+    <path d="M110,96 Q125,83 140,96 Z" fill="#ffe0b2"/>
+    <path d="M61,96 L89,95" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M111,95 L139,96" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M65,108 Q75,112 85,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M115,108 Q125,112 135,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <!-- 눈 (분노: 핏발 선 큰 눈, 점 같은 눈동자) -->
   <g class="eyes-angry">
-    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="75" cy="95" r="7" fill="#333"/>
-    <circle cx="125" cy="95" r="7" fill="#333"/>
+    <circle cx="73" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <circle cx="127" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <g stroke="#e53935" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M58,92 l6,1 l3,-3"/><path d="M60,102 l6,-2 l2,3"/><path d="M88,90 l-6,2 l-2,-3"/>
+      <path d="M142,92 l-6,1 l-3,-3"/><path d="M140,102 l-6,-2 l-2,3"/><path d="M112,90 l6,2 l2,-3"/>
+    </g>
+    <circle class="pupil" cx="73" cy="95" r="3.5" fill="#2b1d2a"/>
+    <circle class="pupil" cx="127" cy="95" r="3.5" fill="#2b1d2a"/>
   </g>
 
   <!-- 입 (기본: 꾹 다문) -->
@@ -253,10 +336,28 @@
   <!-- 입 (분노: 크게 벌린 화남) -->
   <g class="mouth-angry">
     <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+    <path d="M72,131 L128,131 L124,137 L76,137 Z" fill="#fff"/>
+    <rect x="95" y="130.5" width="9" height="7" fill="#2a0509"/>
+    <rect x="97" y="130.5" width="5" height="3.5" rx="1" fill="#e2d3ab"/>
   </g>
   <!-- 입 (비웃음: 한쪽만 올라간) -->
   <g class="mouth-smirk">
     <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈썹/눈/입 (기쁨: 성공) -->
+  <g class="brow-happy">
+    <path d="M55,66 Q68,58 81,64" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M119,64 Q132,58 145,66" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="eyes-happy">
+    <path d="M63,99 Q75,85 87,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M113,99 Q125,85 137,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="mouth-happy">
+    <path d="M68,127 Q100,162 132,127 Z" fill="#c62828" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M73,129 L127,129 L123,137 L77,137 Z" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="12" ry="5" fill="#ff8a8a"/>
   </g>
 
   <!-- 볼 홍조 (씹는중에만) -->
@@ -276,13 +377,14 @@
   </g>
 </svg>
     </div>
-    <h2 class="result-title success">성공! 🎉</h2>
     <p id="success-text" class="result-text"></p>
     <button class="btn-replay btn-primary">한 판 더</button>
   </section>
 
   <!-- 실패 화면 -->
   <section id="screen-fail">
+    <h2 class="result-title fail">미션 실패 💥</h2>
+    <p class="result-sub">엿에 붙어서 라미네이트가 떨어져 나갔다</p>
     <div class="character-wrap">
       <svg class="character" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" width="180">
   <!-- 귀 -->
@@ -294,37 +396,52 @@
   </g>
   <!-- 얼굴 베이스 -->
   <circle class="face" cx="100" cy="100" r="85" fill="#ffe0b2" stroke="#333" stroke-width="3"/>
-  <!-- 머리카락 (앞머리 내린 갈색 헤어) -->
+  <!-- 머리카락 (검은 머리, 옆으로 쓸어 넘긴 앞머리 — 레퍼런스 이미지 기준) -->
   <g class="hair">
-    <path d="M13,98 C6,38 52,4 102,6 C152,4 196,40 187,98 C184,84 180,74 174,66 C166,52 150,46 136,50 C126,38 106,36 94,46 C80,36 58,40 50,54 C38,58 28,70 24,84 C20,88 16,92 13,98 Z" fill="#4a3226" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M60,22 Q90,10 124,16" stroke="#7a5640" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
-    <path d="M94,46 Q100,30 112,24" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M15,96 C10,62 20,32 44,20 L50,8 L64,15 C80,6 96,3 110,7 L122,1 L129,13 C150,13 171,27 181,49 L191,52 L185,62 C188,72 188,84 186,96 L179,86 L175,69 L163,64 L152,52 L147,62 L130,47 L124,58 L106,45 L98,57 L82,47 L72,57 L58,49 L46,63 L32,59 L25,76 L21,90 Z" fill="#1f1b21" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#55505a" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M58,24 Q86,26 100,44"/>
+      <path d="M104,14 Q126,22 136,42"/>
+      <path d="M146,22 Q164,34 168,54"/>
+    </g>
   </g>
   <!-- 코 -->
   <path class="nose" d="M100,100 Q94,114 103,117" stroke="#c98a55" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-  <!-- 눈썹 (기본: 찌푸림) -->
+  <!-- 눈썹 (기본: 권태기, 무심한 일자) -->
   <g class="brow-default brow-chewing">
-    <line x1="55" y1="68" x2="80" y2="75" stroke="#333" stroke-width="4" stroke-linecap="round"/>
-    <line x1="120" y1="75" x2="145" y2="68" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <path d="M54,70 Q68,67 82,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M118,70 Q132,67 146,70" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈썹 (분노: 더 찌푸림) -->
+  <!-- 눈썹 (분노: V자로 치솟음) -->
   <g class="brow-angry brow-smirk">
-    <line x1="50" y1="72" x2="82" y2="63" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-    <line x1="118" y1="63" x2="150" y2="72" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48,58 L86,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M152,58 L114,76" stroke="#1f1b21" stroke-width="8" fill="none" stroke-linecap="round"/>
   </g>
 
-  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 귀찮은 눈) -->
+  <!-- 눈 (기본/씹는중/비웃음: 반쯤 감긴 권태 눈, 시선은 옆으로) -->
   <g class="eyes-default eyes-chewing eyes-smirk">
-    <ellipse cx="75" cy="95" rx="12" ry="8" fill="#333"/>
-    <ellipse cx="125" cy="95" rx="12" ry="8" fill="#333"/>
+    <ellipse cx="75" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <ellipse cx="125" cy="95" rx="13" ry="9" fill="#fff" stroke="#333" stroke-width="2.5"/>
+    <circle cx="81" cy="98" r="5.5" fill="#2b1d2a"/>
+    <circle cx="131" cy="98" r="5.5" fill="#2b1d2a"/>
+    <path d="M60,96 Q75,83 90,96 Z" fill="#ffe0b2"/>
+    <path d="M110,96 Q125,83 140,96 Z" fill="#ffe0b2"/>
+    <path d="M61,96 L89,95" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M111,95 L139,96" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M65,108 Q75,112 85,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M115,108 Q125,112 135,108" stroke="#b98a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <!-- 눈 (분노: 크게 뜬 눈) -->
+  <!-- 눈 (분노: 핏발 선 큰 눈, 점 같은 눈동자) -->
   <g class="eyes-angry">
-    <circle cx="75" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="125" cy="95" r="14" fill="white" stroke="#333" stroke-width="2"/>
-    <circle cx="75" cy="95" r="7" fill="#333"/>
-    <circle cx="125" cy="95" r="7" fill="#333"/>
+    <circle cx="73" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <circle cx="127" cy="95" r="16" fill="#fff" stroke="#333" stroke-width="3"/>
+    <g stroke="#e53935" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M58,92 l6,1 l3,-3"/><path d="M60,102 l6,-2 l2,3"/><path d="M88,90 l-6,2 l-2,-3"/>
+      <path d="M142,92 l-6,1 l-3,-3"/><path d="M140,102 l-6,-2 l-2,3"/><path d="M112,90 l6,2 l2,-3"/>
+    </g>
+    <circle class="pupil" cx="73" cy="95" r="3.5" fill="#2b1d2a"/>
+    <circle class="pupil" cx="127" cy="95" r="3.5" fill="#2b1d2a"/>
   </g>
 
   <!-- 입 (기본: 꾹 다문) -->
@@ -338,10 +455,28 @@
   <!-- 입 (분노: 크게 벌린 화남) -->
   <g class="mouth-angry">
     <path d="M65,130 Q100,155 135,130" stroke="#333" stroke-width="3" fill="#c62828" stroke-linecap="round"/>
+    <path d="M72,131 L128,131 L124,137 L76,137 Z" fill="#fff"/>
+    <rect x="95" y="130.5" width="9" height="7" fill="#2a0509"/>
+    <rect x="97" y="130.5" width="5" height="3.5" rx="1" fill="#e2d3ab"/>
   </g>
   <!-- 입 (비웃음: 한쪽만 올라간) -->
   <g class="mouth-smirk">
     <path d="M80,135 Q110,128 130,132" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 눈썹/눈/입 (기쁨: 성공) -->
+  <g class="brow-happy">
+    <path d="M55,66 Q68,58 81,64" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M119,64 Q132,58 145,66" stroke="#1f1b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="eyes-happy">
+    <path d="M63,99 Q75,85 87,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M113,99 Q125,85 137,99" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="mouth-happy">
+    <path d="M68,127 Q100,162 132,127 Z" fill="#c62828" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M73,129 L127,129 L123,137 L77,137 Z" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="12" ry="5" fill="#ff8a8a"/>
   </g>
 
   <!-- 볼 홍조 (씹는중에만) -->
@@ -361,7 +496,6 @@
   </g>
 </svg>
     </div>
-    <h2 class="result-title fail">실패 💥</h2>
     <p id="fail-text" class="result-text"></p>
     <button class="btn-replay btn-primary">다시 도전</button>
   </section>

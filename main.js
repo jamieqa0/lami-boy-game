@@ -23,16 +23,17 @@ const YEOTS = [
     lines: ['울릉도 호박엿이야?', '호박엿... 끈적해'] },
 ];
 const SUCCESS_TEXTS = [
-  '...운 좋은 줄 알아',
-  '흥. 다음엔 없어',
-  '어디서 엿을 사온 거야 진짜',
-  '...맛은 있었거든',
+  '오... 맛있잖아? 고마워!',
+  '엿 먹으라는 거지? 근데 맛있다',
+  '이 멀쩡하다! 하나 더 줘',
+  '쫀득쫀득하네 ㅎㅎ',
 ];
 const SPEECH = {
-  idle:    ['...뭘 봐', '왜 자꾸 쳐다봐', '...뭐'],
+  idle:    ['...뭐', '...그래서?', '하아...', '...응', '어 그래'],
   chewing: ['우물우물...', '...끈적해', '이거 엿이야?', '쩝쩝'],
-  angry:   ['야!!!!!!!', '내 이!!!!', '으아아악!!!', '이게 얼마짜린데!!!'],
+  angry:   ['야!!!!!!!', '내 라미네이트!!!!', '으아아악!!!', '이게 얼마짜린데!!!'],
   smirk:   ['흥.', '이게 다야?'],
+  happy:   ['맛있다!', '오 쫀득해!'],
 };
 const FAIL_TEXTS = [
   '야!!! 100만원짜리라고!!!!',
@@ -169,7 +170,7 @@ function onToothClick(index) {
 
   if (state.laminateSet.has(index)) {
     // ── FAIL PATH ──
-    // the yeot sticks to the laminate and pulls the tooth out, leaving a gap
+    // the yeot sticks to the laminate and rips the shell off, leaving the small ground-down tooth
     paintYeot(btn, YEOTS[state.clicksLeft - 1]);
     pullTooth(btn);
     // show where the other laminates were
@@ -197,7 +198,7 @@ function onToothClick(index) {
     shakeBtn(btn);
     const isLastClick = state.clicksLeft === 0;
     if (isLastClick) {
-      setCharacterState('smirk');
+      setCharacterState('happy');
       sfx.success();
       setTimeout(() => {
         document.getElementById('success-text').textContent = randomFrom(SUCCESS_TEXTS);
@@ -232,7 +233,7 @@ function shakeBtn(btn) {
   btn.addEventListener('animationend', () => btn.classList.remove('shaking'), { once: true });
 }
 
-// clone the tooth, fly the clone away with the yeot on it, and turn the slot into a gap
+// clone the tooth as the laminate shell, fly it away with the yeot on it; the slot shows the ground-down tooth
 function pullTooth(btn) {
   const rect = btn.getBoundingClientRect();
   const flying = btn.cloneNode(false);

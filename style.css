@@ -118,6 +118,13 @@ body.rage #mouth-panel { background: #ff8f7a; }
   line-height: 1;
 }
 .result-title.success { color: #2a9d5c; }
+.result-sub { font-size: 1rem; text-align: center; margin-top: -0.6rem; color: #5a4858; }
+#screen-success { background: #effbea; border-color: #1f7a45; box-shadow: 0 8px 0 #1f7a45; }
+#screen-fail    { background: #fff0ee; border-color: #b3261e; box-shadow: 0 8px 0 #b3261e; }
+#screen-success .result-text { border-color: #1f7a45; }
+#screen-success .result-text::before { border-color: #1f7a45; }
+#screen-fail .result-text { border-color: #b3261e; color: #b3261e; }
+#screen-fail .result-text::before { border-color: #b3261e; }
 .result-title.fail    { color: var(--accent); animation: wobble 0.5s ease-in-out 2; }
 
 .result-text {
@@ -230,7 +237,10 @@ button {
 .character .mouth-smirk,
 .character .blush,
 .character .vein,
-.character .steam { display: none; }
+.character .steam,
+.character .brow-happy,
+.character .eyes-happy,
+.character .mouth-happy { display: none; }
 
 /* State: chewing */
 .character.state-chewing .mouth-default { display: none; }
@@ -246,6 +256,13 @@ button {
 .character.state-angry .mouth-angry { display: block; }
 .character.state-angry .vein { display: block; }
 .character.state-angry .steam { display: block; }
+/* rage: pupils tremble */
+.character .pupil { transform-box: fill-box; transform-origin: center; }
+.character.state-angry .pupil { animation: tremble 0.08s linear infinite; }
+@keyframes tremble {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(1px, -1px); }
+}
 .character .face { transition: fill 0.3s; }
 .character.state-angry .face { fill: #ff8f7a; }
 
@@ -258,6 +275,15 @@ button {
   30%  { opacity: 1; }
   100% { transform: translateY(-14px) scale(1.2); opacity: 0; }
 }
+
+/* State: happy (success) */
+.character.state-happy .brow-default { display: none; }
+.character.state-happy .brow-happy { display: block; }
+.character.state-happy .eyes-default { display: none; }
+.character.state-happy .eyes-happy { display: block; }
+.character.state-happy .mouth-default { display: none; }
+.character.state-happy .mouth-happy { display: block; }
+.character.state-happy .blush { display: block; }
 
 /* State: smirk */
 .character.state-smirk .brow-default { display: none; }
@@ -431,13 +457,20 @@ body.rage .speech {
     linear-gradient(180deg, var(--y-light, #f2c26b), var(--y-base, var(--yeot)));
 }
 
-/* pulled-out laminate: the slot becomes a gap in the gums */
+/* laminate came off: only the small ground-down original tooth is left */
 .tooth.laminate-fail {
   cursor: default;
-  background: radial-gradient(ellipse at 50% 50%, #2a0509 30%, #4a0b12 100%);
-  border: 2px solid #3a070d;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  border-color: transparent;
+  box-shadow: none;
   filter: none;
+  background:
+    linear-gradient(180deg, #efe4c6, #d4c194) center top / 58% 52% no-repeat;
+  border-radius: 3px 3px 40% 40%;
+}
+.teeth-lower .tooth.laminate-fail {
+  background:
+    linear-gradient(0deg, #efe4c6, #d4c194) center bottom / 58% 52% no-repeat;
+  border-radius: 40% 40% 3px 3px;
 }
 
 /* other laminates revealed after a fail */
@@ -460,7 +493,7 @@ body.rage .speech {
 }
 .tooth.shaking { animation: shake 0.2s ease-in-out; }
 
-/* the tooth that flies away, with the yeot stuck to it */
+/* the laminate shell that flies away, with the yeot stuck to it */
 .flying-tooth {
   position: fixed;
   z-index: 60;

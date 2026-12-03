@@ -26,10 +26,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 | 클래스 | 표시 조건 |
 |--------|----------|
-| (없음) | 기본: 찌푸린 눈썹 + 꾹 다문 입 |
+| (없음) | 기본(권태기): 일자 눈썹 + 반쯤 감긴 눈·옆으로 돌린 시선·다크서클 + 꾹 다문 입 |
 | `state-chewing` | 볼 움직임 + 홍조, 600ms 후 기본으로 복귀 |
-| `state-angry` | 크게 뜬 눈 + 이마 핏줄 + 열린 입, 영구 유지 |
-| `state-smirk` | 한쪽 올라간 눈썹 + 비웃음 입, 영구 유지 |
+| `state-angry` | 대폭발: V자 눈썹 + 핏발 선 큰 눈(떨리는 눈동자) + 빨간 얼굴 + 김 + 핏줄 + 갈린 이가 보이는 입, 영구 유지 |
+| `state-happy` | 성공: 웃는 눈 + 활짝 웃는 입 + 홍조, 영구 유지 |
+| `state-smirk` | 한쪽 올라간 눈썹 + 비웃음 입 (현재 미사용) |
 
 `setCharacterState(stateName)` — 모든 `.character` 엘리먼트에 동시 적용
 
@@ -63,9 +64,9 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 
 - `state.locked === true` → 무시
 - 이미 클릭한 이빨 → 무시
-- 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(빈 잇몸 구멍) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 1700ms 후 fail 화면
+- 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(갈려서 작게 남은 원래 이) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 1700ms 후 fail 화면
 - 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing` → 600ms 후 기본 복귀
-- 3번째 안전 클릭 → shake + 즉시 `state-smirk` → 400ms 후 success 화면
+- 3번째 안전 클릭 → shake + 즉시 `state-happy` → 400ms 후 success 화면
 
 ### 애니메이션
 
