@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 클래스 | 표시 조건 |
 |--------|----------|
 | (없음) | 기본(권태기): 일자 눈썹 + 반쯤 감긴 눈·옆으로 돌린 시선·다크서클 + 꾹 다문 입 |
-| `state-chewing` | 저작운동(턱 `jaw-chew` + 아랫니 `bite` + 볼 불룩) ×3, 950ms 후 기본으로 복귀 |
+| `state-chewing` | 저작운동 ×3: 입이 실제로 다물림(`.mouth-hole` min-height `--open`→`--closed`, 턱 패널도 같이 줄어 턱이 올라감) + 아랫니 좌우 갈기 + 볼 불룩, 카드가 안 흔들리게 `jaw-space`로 여백 보정, 950ms 후 기본으로 복귀 |
 | `state-angry` | 대폭발: V자 눈썹 + 핏발 선 큰 눈(떨리는 눈동자) + 빨간 얼굴 + 김 + 핏줄 + 갈린 이가 보이는 입, 영구 유지 |
 | `state-happy` | 성공(다정 남친 변신): 웃는 눈 + 활짝 웃는 입 + 홍조, 성공 화면에 하트(`.love-marks`), 영구 유지 |
 | `state-smirk` | 한쪽 올라간 눈썹 + 비웃음 입 (현재 미사용) |

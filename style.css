@@ -401,6 +401,9 @@ body.rage .speech {
 #screen-game .character [class*="mouth-"] { display: none !important; }
 
 #mouth-panel {
+  --tooth-h: calc((var(--jaw) - 48px) / 12 * 1.45);
+  --open: calc(var(--tooth-h) * 2 + 64px);
+  --closed: calc(var(--tooth-h) * 2 + 18px);
   width: var(--jaw);
   margin-top: calc(-1rem - 1px); /* cancel section gap → seamless with the face */
   background: var(--skin);
@@ -417,7 +420,7 @@ body.rage .speech {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: calc((var(--jaw) - 48px) / 12 * 1.45 * 2 + 64px);
+  min-height: var(--open);
   margin: 0 4px;
   border: 2px solid #c25b6b;
   border-radius: 50% / 46%;
@@ -451,8 +454,8 @@ body.rage .speech {
   justify-content: center;
   padding: 0 6px;
 }
-.teeth-upper { align-items: flex-start; padding-top: 12px; }
-.teeth-lower { align-items: flex-end; padding-bottom: 12px; }
+.teeth-upper { align-items: flex-start; padding-top: 5px; }
+.teeth-lower { align-items: flex-end; padding-bottom: 5px; }
 
 /* each tooth carries its own bit of gum so the gum line follows the curve */
 .tooth { position: relative; }
@@ -465,8 +468,8 @@ body.rage .speech {
   background: #e87d8e;
   z-index: -1;
 }
-.teeth-upper .tooth::before { bottom: 70%; border-radius: 0 0 40% 40%; }
-.teeth-lower .tooth::before { top: 70%; border-radius: 40% 40% 0 0; }
+.teeth-upper .tooth::before { bottom: 86%; border-radius: 0 0 40% 40%; }
+.teeth-lower .tooth::before { top: 86%; border-radius: 40% 40% 0 0; }
 .flying-tooth::before { display: none; }
 
 /* crooked teeth */
@@ -480,23 +483,28 @@ body.rage .speech {
 }
 
 /* chewing (저작운동): the lower jaw closes and opens with a little side grind */
-#mouth-panel { transform-origin: 50% 0; }
-@keyframes jaw-chew {
-  0%, 100% { transform: scaleY(1); }
-  35%      { transform: scaleY(0.86); }
-  60%      { transform: scaleY(0.9); }
+
+/* the mouth really closes: lower lip and teeth come up, and the chin follows because the jaw panel shrinks with it */
+@keyframes chew-close {
+  0%, 100% { min-height: var(--open); }
+  40%      { min-height: var(--closed); }
+  60%      { min-height: calc(var(--closed) + 6px); }
 }
-@keyframes bite {
-  0%, 100% { transform: translate(0, 0); }
-  35%      { transform: translate(-3px, -26px); }
-  60%      { transform: translate(3px, -22px); }
+/* a little side-to-side grind of the lower jaw */
+@keyframes grind {
+  0%, 100% { transform: translateX(0); }
+  40%      { transform: translateX(-3px); }
+  60%      { transform: translateX(3px); }
 }
-@keyframes cheek-puff {
-  0%, 100% { transform: scale(1); }
-  35%      { transform: scale(1.35, 1.2); }
+#mouth-panel[data-state="chewing"] .mouth-hole  { animation: chew-close 0.3s ease-in-out 3; }
+/* fill the space the chin gives up so the card does not jump */
+@keyframes jaw-space {
+  0%, 100% { margin-bottom: 0; }
+  40%      { margin-bottom: calc(var(--open) - var(--closed)); }
+  60%      { margin-bottom: calc(var(--open) - var(--closed) - 6px); }
 }
-#mouth-panel[data-state="chewing"]                { animation: jaw-chew 0.3s ease-in-out 3; }
-#mouth-panel[data-state="chewing"] .teeth-lower   { animation: bite 0.3s ease-in-out 3; }
+#mouth-panel[data-state="chewing"] { animation: jaw-space 0.3s ease-in-out 3; }
+#mouth-panel[data-state="chewing"] .teeth-lower { animation: grind 0.3s ease-in-out 3; }
 .character .blush ellipse { transform-box: fill-box; transform-origin: center; }
 .character.state-chewing .blush ellipse { animation: cheek-puff 0.3s ease-in-out 3; }
 @keyframes rage {

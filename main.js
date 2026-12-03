@@ -18,7 +18,7 @@ const TOOTH_SHAPE = {
   lower: { central: [0.9, 1.0], lateral: [0.92, 1.0], canine: [0.95, 1.08], premolar: [0.98, 0.9], molar: [1.15, 0.82] },
 };
 const LAMINATE_COUNT = 3;
-const ARC_DEPTH = 16;     // px, how far the middle teeth stick out
+const ARC_DEPTH = 11;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
 const YEOTS = [
   { name: '쌀엿',    light: '#fffaf0', base: '#ecdcb8', dark: '#b9a271',
