@@ -232,7 +232,11 @@ button {
   transform: translateY(-50%);
   border: 1.5px solid #5d4a2a;
   border-radius: 50%;
-  background: var(--y-light, #fbf4cf);
+  background:
+    radial-gradient(circle at 33% 36%, #5d4a2a 0 11%, transparent 14%),
+    radial-gradient(circle at 67% 36%, #5d4a2a 0 11%, transparent 14%),
+    radial-gradient(circle at 50% 70%, #5d4a2a 0 11%, transparent 14%),
+    var(--y-light, #fbf4cf);
 }
 .tag .yeot { font-size: 1.1rem; margin-right: 0.15em; }
 .chance.used { opacity: 0.2; transform: scale(0.75) rotate(-60deg); filter: grayscale(1); }
@@ -879,3 +883,33 @@ body.rage .speech {
   0%, 100% { min-height: var(--open); }
   40%      { min-height: calc((var(--open) + var(--closed)) / 2); }
 }
+
+/* ── Start screen: yeot sticks drifting and spinning across the background ── */
+.yeot-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+body.screen-start .yeot-sky { display: block; }
+section { position: relative; z-index: 1; }
+.yeot-sky .yeot {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  font-size: var(--size);
+  margin: 0;
+  opacity: 0.85;
+  animation: yeot-fly var(--dur) linear var(--delay) infinite;
+}
+@keyframes yeot-fly {
+  from { transform: translate(0, -15vh) rotate(var(--spin-from)); }
+  to   { transform: translate(var(--drift), 115vh) rotate(var(--spin-to)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yeot-sky .yeot { animation-duration: calc(var(--dur) * 3); }
+}
+/* let the flying yeot show through the start card a little (phones: the card fills the screen) */
+body.screen-start #screen-start { background: rgba(255, 250, 243, 0.8); }

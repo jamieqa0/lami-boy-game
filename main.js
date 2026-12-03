@@ -158,6 +158,27 @@ function randomFrom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
+// ── Start screen: yeot sticks flying around the background ──
+(function fillYeotSky() {
+  const sky = document.getElementById('yeot-sky');
+  const COUNT = 18;
+  for (let i = 0; i < COUNT; i++) {
+    const el = document.createElement('span');
+    el.className = 'yeot';
+    paintYeot(el, YEOTS[i % YEOTS.length]);
+    const dur = 7 + Math.random() * 7;
+    const spin = Math.random() * 360;
+    el.style.setProperty('--x', `${(i + Math.random()) * (100 / COUNT)}vw`);
+    el.style.setProperty('--size', `${1.6 + Math.random() * 1.8}rem`);
+    el.style.setProperty('--dur', `${dur}s`);
+    el.style.setProperty('--delay', `${-Math.random() * dur}s`); // already mid-flight on load
+    el.style.setProperty('--drift', `${(Math.random() - 0.5) * 30}vw`);
+    el.style.setProperty('--spin-from', `${spin}deg`);
+    el.style.setProperty('--spin-to', `${spin + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 360)}deg`);
+    sky.appendChild(el);
+  }
+})();
+
 // ── Start Game ──
 function startGame() {
   state.laminateSet = new Set();
