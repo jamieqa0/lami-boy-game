@@ -74,16 +74,12 @@ const VOICE_LINES = {
   ],
   "lose": [
     {
-      "src": "voice/e2654a4225.mp3",
-      "text": "견적 나왔다."
-    },
-    {
-      "src": "voice/c524c0900e.mp3",
-      "text": "정산해."
-    },
-    {
       "src": "voice/b6d7e79907.mp3",
       "text": "어이구 내 돈!"
+    },
+    {
+      "src": "voice/4c058e2ec7.mp3",
+      "text": "치과 어디야?!"
     }
   ]
 };
