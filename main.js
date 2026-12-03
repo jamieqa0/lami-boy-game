@@ -165,6 +165,7 @@ function randomFrom(arr) {
   for (let i = 0; i < COUNT; i++) {
     const el = document.createElement('span');
     el.className = 'yeot';
+    randomHoles(el);
     paintYeot(el, YEOTS[i % YEOTS.length]);
     const dur = 7 + Math.random() * 7;
     const spin = Math.random() * 360;
@@ -338,9 +339,18 @@ function shakeBtn(btn) {
 
 // clone the tooth as the laminate shell, fly it away with the yeot on it; the slot shows the ground-down tooth
 // put a sticky piece of yeot on the tooth (near the biting edge)
+// random hole pattern for a stick end (h3 = the default 3 holes)
+function randomHoles(el) {
+  const holes = ['h1', 'h2', 'h3', 'h4', 'h5']; // local: also called before this line runs (start-screen sky)
+  el.classList.remove(...holes);
+  el.classList.add(randomFrom(holes));
+}
+document.querySelectorAll('.yeot').forEach(randomHoles);
+
 function stickYeot(btn, yeot) {
   const blob = document.createElement('span');
   blob.className = 'yeot-blob';
+  randomHoles(blob);
   paintYeot(blob, yeot);
   const lower = btn.closest('.teeth-lower') !== null;
   blob.style[lower ? 'top' : 'bottom'] = '8%';
