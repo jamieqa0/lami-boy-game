@@ -21,11 +21,11 @@ const LAMINATE_COUNT = 6; // 24 teeth, 3 tries → ~40% to win
 const ARC_DEPTH = 11;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
 const YEOTS = [
-  { name: '쌀엿',    light: '#fbf5e8', base: '#eee2c9', dark: '#b8a47e',
+  { name: '쌀엿',    light: '#fdf8e2', base: '#f6eab0', dark: '#cdb86c',
     lines: ['쌀엿이네. 탄수화물 오늘 할당량 초과야', '쌀엿... 가성비는 인정', '쌀엿이면 밥 먹은 걸로 칠게'] },
-  { name: '고구마엿', light: '#f3e6ee', base: '#dcc3d6', dark: '#9a7a92',
+  { name: '고구마엿', light: '#f6ecf3', base: '#e6cfe0', dark: '#b08fa8',
     lines: ['고구마엿? 목 막혀... 사이다 없어?', '보라색 엿... 원산지 어디야?', '고구마엿. 식이섬유는 좋네'] },
-  { name: '호박엿',   light: '#fbf0cf', base: '#f0d48f', dark: '#b8975a',
+  { name: '호박엿',   light: '#fdf0c4', base: '#f6d56f', dark: '#c9a23f',
     lines: ['울릉도 호박엿? 영수증 있어?', '호박엿 주고 뒤에서 호박씨 까는 거 아니지?', '호박엿... 끈적해. 치실 어딨어'] },
 ];
 // success: the bored boyfriend melts into a sweet one
@@ -200,9 +200,17 @@ function onToothClick(index) {
     setSpeech('...어? 뭔가 쑥 빠지는 느낌이...');
     setTimeout(() => {
       pullTooth(btn);
-      // show where the other laminates were
-      state.laminateSet.forEach(i => {
-        if (i !== index) document.querySelector(`.tooth[data-index="${i}"]`).classList.add('laminate-reveal');
+      // a couple of the other laminates catch the light and sparkle
+      const others = [...state.laminateSet].filter(i => i !== index).sort(() => Math.random() - 0.5);
+      others.slice(0, 2).forEach((i, n) => {
+        const tooth = document.querySelector(`.tooth[data-index="${i}"]`);
+        const glint = document.createElement('span');
+        glint.className = 'glint';
+        glint.textContent = '✨';
+        glint.style.animationDelay = `${n * 0.18}s`;
+        tooth.style.setProperty('--glint-delay', `${n * 0.18}s`);
+        tooth.appendChild(glint);
+        tooth.classList.add('laminate-glint');
       });
       setCharacterState('angry');
       document.body.classList.add('rage');
