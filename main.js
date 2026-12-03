@@ -341,7 +341,7 @@ function shakeBtn(btn) {
 // put a sticky piece of yeot on the tooth (near the biting edge)
 // random hole pattern for a stick end (h3 = the default 3 holes)
 function randomHoles(el) {
-  const holes = ['h1', 'h2', 'h3', 'h4', 'h5']; // local: also called before this line runs (start-screen sky)
+  const holes = ['h3', 'h4', 'h5']; // local: also called before this line runs (start-screen sky)
   el.classList.remove(...holes);
   el.classList.add(randomFrom(holes));
 }
