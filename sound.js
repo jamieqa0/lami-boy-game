@@ -202,9 +202,103 @@ const sfx = (() => {
     });
   }
 
+  // Sticky "찌걱" when the yeot lands on a tooth
+  function stick() {
+    const c = ready();
+    if (!c) return;
+    const t = now(c);
+    noise(c, { t0: t, dur: 0.12, filter: 'bandpass', freq: 900, freqEnd: 350, q: 6, vol: 0.8, attack: 0.004 });
+    tone(c, { type: 'sine', freq: 180, freqEnd: 90, t0: t, dur: 0.12, vol: 0.4 });
+    tone(c, { type: 'triangle', freq: 600, freqEnd: 260, t0: t + 0.04, dur: 0.1, vol: 0.15 });
+  }
+
+  // Sparkly "띵띵" for the glinting laminates
+  function glint() {
+    const c = ready();
+    if (!c) return;
+    const t = now(c);
+    [2093, 2637, 3136, 2637].forEach((f, i) => {
+      tone(c, { type: 'sine', freq: f, t0: t + i * 0.07, dur: 0.22, vol: 0.18, attack: 0.002 });
+    });
+  }
+
+  // Big comic boom for the rage explosion
+  function boom() {
+    const c = ready();
+    if (!c) return;
+    const t = now(c);
+    tone(c, { type: 'sine', freq: 120, freqEnd: 35, t0: t, dur: 0.6, vol: 0.9, attack: 0.003 });
+    noise(c, { t0: t, dur: 0.5, freq: 1800, freqEnd: 120, q: 0.7, vol: 0.8, attack: 0.003 });
+    noise(c, { t0: t + 0.02, dur: 0.15, filter: 'highpass', freq: 3000, vol: 0.4, attack: 0.002 });
+  }
+
+  // Richer win: arpeggio + chord + sparkles
+  function fanfare() {
+    const c = ready();
+    if (!c) return;
+    const t = now(c) + 0.35;
+    [523.25, 659.25, 783.99].forEach((f) => {
+      tone(c, { type: 'triangle', freq: f, t0: t, dur: 0.7, vol: 0.25, attack: 0.02 });
+      tone(c, { type: 'sine', freq: f * 2, t0: t, dur: 0.6, vol: 0.08, attack: 0.02 });
+    });
+    [3136, 2637, 3520, 4186].forEach((f, i) => {
+      tone(c, { type: 'sine', freq: f, t0: t + 0.1 + i * 0.09, dur: 0.18, vol: 0.12, attack: 0.002 });
+    });
+  }
+
+  // ── Vibration (Android browsers; iOS Safari has no vibration API) ──
+  const VIBES = {
+    tap: 8,
+    stick: 25,
+    chew: [30, 70, 30, 70, 30],
+    pop: [70],
+    rage: [250, 60, 250, 60, 500],
+    success: [40, 60, 40, 60, 40, 60, 160],
+  };
+  function buzz(name) {
+    if (muted || !navigator.vibrate) return;
+    try { navigator.vibrate(VIBES[name] || 0); } catch (e) { /* ignore */ }
+  }
+
+  // ── Voice: read the boyfriend's lines with the browser's Korean TTS ──
+  const MOODS = {
+    idle:    { rate: 0.95, pitch: 0.8 },
+    chewing: { rate: 1.0,  pitch: 0.85 },
+    stuck:   { rate: 0.9,  pitch: 0.9 },
+    angry:   { rate: 1.35, pitch: 0.6 },
+    happy:   { rate: 1.0,  pitch: 1.1 },
+  };
+  let koVoice = null;
+  function pickVoice() {
+    if (!window.speechSynthesis) return null;
+    if (koVoice) return koVoice;
+    const voices = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang));
+    // prefer a male-sounding voice when the name hints at it
+    koVoice = voices.find(v => /male|남|InJoon|Hyunsu|Minsu/i.test(v.name) && !/female|여/i.test(v.name)) || voices[0] || null;
+    return koVoice;
+  }
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { koVoice = null; pickVoice(); };
+
+  function say(text, mood) {
+    if (muted || !window.speechSynthesis || !text) return;
+    const clean = text.replace(/[💕😭✨🤫]/gu, '').replace(/\(.*?\)/g, '').replace(/ㅎㅎ/g, '').trim();
+    if (!clean) return;
+    const u = new SpeechSynthesisUtterance(clean);
+    const m = MOODS[mood] || MOODS.idle;
+    u.lang = 'ko-KR';
+    u.rate = m.rate;
+    u.pitch = m.pitch;
+    u.volume = 1;
+    const v = pickVoice();
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); // never queue up stale lines
+    speechSynthesis.speak(u);
+  }
+
   function toggleMute() {
     muted = !muted;
     writeMuted(muted);
+    if (muted && window.speechSynthesis) speechSynthesis.cancel();
     return muted;
   }
 
@@ -212,5 +306,5 @@ const sfx = (() => {
     return muted;
   }
 
-  return { tap, start, chew, pop, fail, success, toggleMute, isMuted };
+  return { tap, start, chew, pop, fail, success, stick, glint, boom, fanfare, buzz, say, toggleMute, isMuted };
 })();

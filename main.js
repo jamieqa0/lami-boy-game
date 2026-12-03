@@ -111,11 +111,13 @@ function setCharacterState(stateName) {
   if (VARIANT_STATES.includes(stateName)) cls += ` v-${1 + Math.floor(Math.random() * 3)}`;
   document.querySelectorAll('.character').forEach(el => el.setAttribute('class', cls));
   document.getElementById('mouth-panel').dataset.state = stateName || '';
-  setSpeech(randomFrom(SPEECH[stateName || 'idle']));
+  setSpeech(randomFrom(SPEECH[stateName || 'idle']), stateName || 'idle');
 }
 
 // ── Speech bubble ──
-function setSpeech(text) {
+// text: the bubble line; mood (optional): also read it aloud in that tone
+function setSpeech(text, mood) {
+  if (mood) sfx.say(text, mood);
   const el = document.getElementById('speech');
   el.textContent = text;
   // restart the pop-in animation
@@ -178,6 +180,7 @@ soundBtn.addEventListener('click', () => {
   sfx.toggleMute();
   renderSoundBtn();
   sfx.tap();
+  sfx.buzz('tap');
 });
 renderSoundBtn();
 
@@ -197,7 +200,9 @@ function onToothClick(index) {
     stickYeot(btn, YEOTS[state.clicksLeft - 1]);
     paintYeot(document.querySelector('#fly-at-you .yeot-blob'), YEOTS[state.clicksLeft - 1]); // flies at the player on the fail screen
     btn.classList.add('stuck');
-    setSpeech('...어? 뭔가 쑥 빠지는 느낌이...');
+    setSpeech('...어? 뭔가 쑥 빠지는 느낌이...', 'stuck');
+    sfx.stick();
+    sfx.buzz('stick');
     setTimeout(() => {
       pullTooth(btn);
       // a couple of the other laminates catch the light and sparkle
@@ -215,18 +220,25 @@ function onToothClick(index) {
       setCharacterState('angry');
       document.body.classList.add('rage');
       sfx.pop();
+      sfx.boom();
       sfx.fail();
+      sfx.buzz('rage');
+      setTimeout(sfx.glint, 250);
       flashScreen();
     }, 400);
     setTimeout(() => {
-      document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
+      const line = randomFrom(FAIL_TEXTS);
+      document.getElementById('fail-text').textContent = line;
       showScreen('fail');
+      sfx.say(line, 'angry');
       state.locked = false;
     }, 2500); // let the rage play out (and the gap show a little longer)
   } else {
     // ── SAFE PATH ──
     const yeot = YEOTS[state.clicksLeft - 1];
     stickYeot(btn, yeot);
+    sfx.stick();
+    sfx.buzz('stick');
     btn.classList.add('clicked');
     state.clicksLeft -= 1;
     updateHud();
@@ -236,21 +248,27 @@ function onToothClick(index) {
     if (isLastClick) {
       // chew the last yeot, then beam and move on
       setCharacterState('chewing');
-      setSpeech(randomFrom(yeot.lines));
+      setSpeech(randomFrom(yeot.lines), 'chewing');
       sfx.chew();
+      sfx.buzz('chew');
       setTimeout(() => {
         setCharacterState('happy');
         sfx.success();
+        sfx.fanfare();
+        sfx.buzz('success');
       }, 950);
       setTimeout(() => {
-        document.getElementById('success-text').textContent = randomFrom(SUCCESS_TEXTS);
+        const line = randomFrom(SUCCESS_TEXTS);
+        document.getElementById('success-text').textContent = line;
         showScreen('success');
+        sfx.say(line, 'happy');
         state.locked = false;
       }, 1600);
     } else {
       setCharacterState('chewing');
-      setSpeech(randomFrom(yeot.lines));
+      setSpeech(randomFrom(yeot.lines), 'chewing');
       sfx.chew();
+      sfx.buzz('chew');
       setTimeout(() => {
         setCharacterState(null);
         state.locked = false;
@@ -263,6 +281,7 @@ function onToothClick(index) {
 document.querySelectorAll('.btn-replay').forEach(btn => {
   btn.addEventListener('click', () => {
     sfx.tap();
+    sfx.buzz('tap');
     startGame();
   });
 });

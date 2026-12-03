@@ -87,7 +87,9 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 
 ### 효과음 (`sound.js`)
 
-Web Audio API로 소리를 직접 합성 (오디오 파일 없음). 전역 `sfx` — `tap/start/chew/pop/fail/success`, `toggleMute()/isMuted()` (localStorage `lami-muted`).
+Web Audio API로 소리를 직접 합성 (오디오 파일 없음). 전역 `sfx` — `tap/start/chew/pop/fail/success/stick/glint/boom/fanfare`, `toggleMute()/isMuted()` (localStorage `lami-muted`).
+`sfx.buzz(name)` — 진동 (`navigator.vibrate`, 안드로이드만. iOS 사파리는 미지원). `sfx.say(text, mood)` — 남친 대사를 브라우저 한국어 TTS로 읽음 (mood별 rate/pitch, 남자 음성이 없으면 첫 한국어 음성을 낮은 pitch로). 음소거 시 셋 다 꺼짐.
+`setSpeech(text, mood)` — mood를 주면 말풍선과 함께 소리 내어 읽음.
 `main.js`보다 먼저 로드. AudioContext는 첫 재생 때 만들어지므로 첫 호출은 클릭 핸들러 안에서 해야 함.
 
 ### 말풍선
