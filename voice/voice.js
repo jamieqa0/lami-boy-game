@@ -36,15 +36,15 @@ const VOICE_LINES = {
   ],
   "rage": [
     {
-      "src": "voice/f26cb5de4f.mp3",
+      "src": "voice/801c76584d.mp3",
       "text": "으악!"
     },
     {
-      "src": "voice/6189489a9d.mp3",
+      "src": "voice/79443cd170.mp3",
       "text": "으아아악!"
     },
     {
-      "src": "voice/becc81cb13.mp3",
+      "src": "voice/4811ae3561.mp3",
       "text": "으악, 내 이!"
     }
   ],

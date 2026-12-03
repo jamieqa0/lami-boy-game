@@ -17,7 +17,7 @@ PROSODY = {  # low and blunt (무뚝뚝) overall
     'idle':    dict(rate='-10%', pitch='-25Hz'),
     'chew':    dict(rate='-5%',  pitch='-22Hz'),
     'puzzled': dict(rate='-10%', pitch='-5Hz'),   # the game raises the pitch while it plays (으응↗)
-    'rage':    dict(rate='+15%', pitch='-8Hz', volume='+20%'),
+    'rage':    dict(rate='+20%', pitch='+10Hz', volume='+20%'),  # the scream stays high
     'yay':     dict(rate='+0%',  pitch='-12Hz'),
     'win':     dict(rate='-5%',  pitch='-18Hz'),
     'lose':    dict(rate='+0%',  pitch='-22Hz', volume='+10%'),
