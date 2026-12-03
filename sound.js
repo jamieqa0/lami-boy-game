@@ -280,15 +280,6 @@ const sfx = (() => {
   function stopVoice() {
     clipToken++;
     if (clipSource) { try { clipSource.stop(); } catch (e) { /* already stopped */ } clipSource = null; }
-    if (window.speechSynthesis) speechSynthesis.cancel();
-  }
-  // browser TTS, only if a clip can't be loaded (e.g. opened from file://)
-  function speak(text) {
-    if (!window.speechSynthesis) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ko-KR';
-    u.pitch = 0.7;
-    speechSynthesis.speak(u);
   }
   function voice(mood) {
     if (muted || typeof VOICE_LINES === 'undefined' || !VOICE_LINES[mood]) return;
@@ -304,7 +295,7 @@ const sfx = (() => {
       s.onended = () => { s.disconnect(); if (clipSource === s) clipSource = null; };
       s.start();
       clipSource = s;
-    }).catch(() => { if (my === clipToken) speak(pick.text); });
+    }).catch(() => { /* no clip (e.g. opened from file://): stay silent rather than use a female system voice */ });
   }
   // warm the cache (call from a click so the AudioContext exists)
   function preloadVoices() {
