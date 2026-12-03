@@ -110,11 +110,6 @@ body.screen-fail    #screen-fail    { display: flex; }
 #mouth-panel { transition: background 0.3s; }
 body.rage #mouth-panel { background: #ff8f7a; }
 .rule b { color: var(--pink-dark); }
-.mbti { display: flex; align-items: center; gap: 0.4rem; font-family: var(--display); font-size: 0.95rem; margin-top: -0.4rem; }
-.mbti span:not(.mbti-x) { padding: 0.15rem 0.6rem; border: 2px solid var(--ink); border-radius: 999px; }
-.mbti-bf { background: #cfe3ff; }
-.mbti-me { background: #ffd1e1; }
-.mbti-x  { color: #7a6676; }
 .intro-text b { font-family: var(--display); font-weight: normal; font-size: 1.2rem; color: var(--pink-dark); }
 
 .result-title {
