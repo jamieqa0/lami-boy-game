@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 가락엿 stick: matte cream, grooves along its length -->
+  <g transform="rotate(-40 32 32)">
+    <rect x="4" y="19" width="56" height="26" rx="12" ry="13" fill="#eee2c9" stroke="#6e5838" stroke-width="4"/>
+    <rect x="8" y="22.5" width="48" height="8" rx="4" fill="#fbf5e8"/>
+    <g stroke="#9c8258" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M12,28 Q24,26 36,28 T52,28"/>
+      <path d="M11,34 Q24,32 37,34 T53,34"/>
+      <path d="M12,40 Q24,38 36,40 T52,40"/>
+    </g>
+  </g>
+</svg>

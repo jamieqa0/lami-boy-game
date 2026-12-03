@@ -21,11 +21,11 @@ const LAMINATE_COUNT = 3;
 const ARC_DEPTH = 11;     // px, how far the middle teeth stick out
 // the 3 yeots, used right → left in the HUD
 const YEOTS = [
-  { name: '쌀엿',    light: '#fffaf0', base: '#ecdcb8', dark: '#b9a271',
+  { name: '쌀엿',    light: '#fbf5e8', base: '#eee2c9', dark: '#b8a47e',
     lines: ['쌀엿이네. 탄수화물 오늘 할당량 초과야', '쌀엿... 가성비는 인정', '이건 그냥 쌀엿이잖아'] },
-  { name: '고구마엿', light: '#d6aee3', base: '#9a62b5', dark: '#5e3a72',
+  { name: '고구마엿', light: '#f3e6ee', base: '#dcc3d6', dark: '#9a7a92',
     lines: ['고구마엿? 목 막혀... 사이다 없어?', '보라색 엿... 원산지 어디야?', '고구마엿. 식이섬유는 좋네'] },
-  { name: '호박엿',   light: '#ffe08a', base: '#f5a524', dark: '#b8690d',
+  { name: '호박엿',   light: '#fbf0cf', base: '#f0d48f', dark: '#b8975a',
     lines: ['울릉도 호박엿? 영수증 있어?', '호박엿 주고 뒤에서 호박씨 까는 거 아니지?', '호박엿... 끈적해. 치실 어딨어'] },
 ];
 // success: the bored boyfriend melts into a sweet one

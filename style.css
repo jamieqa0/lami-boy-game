@@ -209,17 +209,16 @@ button {
 /* 가락엿: amber twisted stick drawn in CSS */
 .yeot {
   display: inline-block;
-  width: 1.3em;
+  width: 1.5em;
   height: 0.42em;
   margin: 0 0.1em;
   vertical-align: middle;
-  border: 2px solid #6b4214;
-  border-radius: 0.21em;
+  /* 가락엿: matte cream stick with grooves running along its length */
+  border: 1.5px solid var(--y-dark, #b8a47e);
+  border-radius: 35% 45% 40% 30% / 50% 50% 50% 50%;
   background:
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0 2px, transparent 2px 7px),
-    linear-gradient(180deg, var(--y-light, #f6d38f) 0%, var(--y-base, var(--yeot)) 60%, var(--y-dark, #b97a26) 100%);
-  border-color: var(--y-dark, #6b4214);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(43, 29, 42, 0.5);
+    repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.22) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--y-light, #fbf5e8) 0%, var(--y-base, #eee2c9) 55%, var(--y-dark, #b8a47e) 130%);
   transform: rotate(-25deg);
 }
 .tag .yeot { font-size: 1.1rem; margin-right: 0.15em; }
@@ -688,16 +687,15 @@ body.rage .speech {
   left: 50%;
   z-index: 2;
   width: 300%;
-  height: 88%;
+  height: 62%;
   transform: translateX(-50%) rotate(-8deg);
-  border-radius: 999px;
-  border: 2px solid var(--y-dark, #8a5a17);
-  /* a chunk of 가락엿: twisted stripes + gloss, same look as the HUD sticks */
+  /* 가락엿 stick: matte cream, lengthwise grooves, slightly uneven ends */
+  border: 1.5px solid var(--y-dark, #b8a47e);
+  border-radius: 30% 45% 40% 35% / 50% 55% 45% 50%;
   background:
-    radial-gradient(ellipse 18% 22% at 28% 30%, rgba(255, 255, 255, 0.85), transparent 70%),
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.4) 0 3px, transparent 3px 9px),
-    linear-gradient(180deg, var(--y-light, #f2c26b) 0%, var(--y-base, var(--yeot)) 60%, var(--y-dark, #b97a26) 100%);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+    repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.2) 0 1px, transparent 1px 3.5px),
+    linear-gradient(180deg, var(--y-light, #fbf5e8) 0%, var(--y-base, #eee2c9) 55%, var(--y-dark, #b8a47e) 140%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
   animation: splat 0.25s cubic-bezier(.2, 1.6, .4, 1);
   pointer-events: none;
 }
