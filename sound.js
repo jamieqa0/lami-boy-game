@@ -296,6 +296,10 @@ const sfx = (() => {
       s.buffer = buf;
       s.connect(c.destination);
       s.onended = () => { s.disconnect(); if (clipSource === s) clipSource = null; };
+      if (mood === 'puzzled') { // 으응↗: slide the pitch up as he says it
+        s.playbackRate.setValueAtTime(0.92, c.currentTime);
+        s.playbackRate.linearRampToValueAtTime(1.35, c.currentTime + 0.7);
+      }
       s.start(0, LEAD_SILENCE);
       clipSource = s;
     }).catch(() => {

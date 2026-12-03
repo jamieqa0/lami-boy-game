@@ -13,20 +13,20 @@ GAME = sys.argv[1]
 VOICE_NAME = 'ko-KR-InJoonNeural'
 OUT = os.path.join(GAME, 'voice')
 
-PROSODY = {
-    'idle':    dict(rate='-10%', pitch='-6Hz'),
-    'chew':    dict(rate='-5%',  pitch='-3Hz'),
-    'puzzled': dict(rate='-15%', pitch='+2Hz'),
-    'rage':    dict(rate='+20%', pitch='+8Hz', volume='+20%'),
-    'yay':     dict(rate='+5%',  pitch='+10Hz'),
-    'win':     dict(rate='+0%',  pitch='+8Hz'),
-    'lose':    dict(rate='+10%', pitch='+4Hz', volume='+10%'),
+PROSODY = {  # low and blunt (무뚝뚝) overall
+    'idle':    dict(rate='-10%', pitch='-25Hz'),
+    'chew':    dict(rate='-5%',  pitch='-22Hz'),
+    'puzzled': dict(rate='-10%', pitch='-5Hz'),   # the game raises the pitch while it plays (으응↗)
+    'rage':    dict(rate='+15%', pitch='-8Hz', volume='+20%'),
+    'yay':     dict(rate='+0%',  pitch='-12Hz'),
+    'win':     dict(rate='-5%',  pitch='-18Hz'),
+    'lose':    dict(rate='+0%',  pitch='-22Hz', volume='+10%'),
 }
 
 LINES = {
     'idle':    ['그래서?', '흠.', '결론은?'],
     'chew':    ['냠냠.', '쩝쩝.', '얌냠냠.'],
-    'puzzled': ['으응?'],
+    'puzzled': ['으음?'],
     'rage':    ['으악!', '으아아악!', '으악, 내 이!'],
     'yay':     ['오오!', '와!'],
     'win':     ['고마워, 자기야!', '자기 최고!', '사랑해, 자기야.'],
@@ -35,7 +35,7 @@ LINES = {
 
 
 def key(mood, text):
-    return hashlib.sha1(f'{mood}|{text}'.encode()).hexdigest()[:10]
+    return hashlib.sha1(f'{mood}|{text}|{sorted(PROSODY[mood].items())}'.encode()).hexdigest()[:10]
 
 
 async def main():

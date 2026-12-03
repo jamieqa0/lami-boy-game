@@ -2,87 +2,87 @@
 const VOICE_LINES = {
   "idle": [
     {
-      "src": "voice/645e3eeb4a.mp3",
+      "src": "voice/267b51af0d.mp3",
       "text": "그래서?"
     },
     {
-      "src": "voice/7b0e41f153.mp3",
+      "src": "voice/854f6d951e.mp3",
       "text": "흠."
     },
     {
-      "src": "voice/cfc54af042.mp3",
+      "src": "voice/a3295ea43b.mp3",
       "text": "결론은?"
     }
   ],
   "chew": [
     {
-      "src": "voice/7d1dfaa013.mp3",
+      "src": "voice/bab444e2e0.mp3",
       "text": "냠냠."
     },
     {
-      "src": "voice/739a263367.mp3",
+      "src": "voice/b121981e15.mp3",
       "text": "쩝쩝."
     },
     {
-      "src": "voice/db9ca1d238.mp3",
+      "src": "voice/7fdee7b367.mp3",
       "text": "얌냠냠."
     }
   ],
   "puzzled": [
     {
-      "src": "voice/3f9e65cfa8.mp3",
-      "text": "으응?"
+      "src": "voice/64be0d3f5b.mp3",
+      "text": "으음?"
     }
   ],
   "rage": [
     {
-      "src": "voice/7a33c4227b.mp3",
+      "src": "voice/f26cb5de4f.mp3",
       "text": "으악!"
     },
     {
-      "src": "voice/b44066e54d.mp3",
+      "src": "voice/6189489a9d.mp3",
       "text": "으아아악!"
     },
     {
-      "src": "voice/8e3975016c.mp3",
+      "src": "voice/becc81cb13.mp3",
       "text": "으악, 내 이!"
     }
   ],
   "yay": [
     {
-      "src": "voice/2ac75c4296.mp3",
+      "src": "voice/e7a2a8020e.mp3",
       "text": "오오!"
     },
     {
-      "src": "voice/85e124ede7.mp3",
+      "src": "voice/18eb4a39ff.mp3",
       "text": "와!"
     }
   ],
   "win": [
     {
-      "src": "voice/c1e7e2350d.mp3",
+      "src": "voice/c3aa78a787.mp3",
       "text": "고마워, 자기야!"
     },
     {
-      "src": "voice/0aa26c2b56.mp3",
+      "src": "voice/739acf8c18.mp3",
       "text": "자기 최고!"
     },
     {
-      "src": "voice/fcd2c3a5fa.mp3",
+      "src": "voice/c3f19dfaef.mp3",
       "text": "사랑해, 자기야."
     }
   ],
   "lose": [
     {
-      "src": "voice/9c4383c663.mp3",
+      "src": "voice/92233a4ad0.mp3",
       "text": "견적 나왔다."
     },
     {
-      "src": "voice/a800bdc349.mp3",
+      "src": "voice/7394d518c2.mp3",
       "text": "정산해."
     },
     {
-      "src": "voice/93ace6e77e.mp3",
+      "src": "voice/c1528c7f17.mp3",
       "text": "내 120만 원!"
     }
   ]
