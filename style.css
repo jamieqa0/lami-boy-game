@@ -701,21 +701,7 @@ body.rage .speech {
   animation: splat 0.25s cubic-bezier(.2, 1.6, .4, 1);
   pointer-events: none;
 }
-/* a sticky drip hanging off the yeot */
-.yeot-blob::after {
-  content: '';
-  position: absolute;
-  left: 60%;
-  width: 14%;
-  height: 80%;
-  border-radius: 0 0 50% 50%;
-  background: linear-gradient(180deg, var(--y-base, var(--yeot)), var(--y-light, #f2c26b));
-  border: 1.5px solid var(--y-dark, #8a5a17);
-  border-top: none;
-}
-.teeth-upper .yeot-blob::after,
-.flying-tooth .yeot-blob::after { top: 78%; }
-.teeth-lower .yeot-blob::after { bottom: 78%; top: auto; border-radius: 50% 50% 0 0; border-top: 1.5px solid var(--y-dark, #8a5a17); border-bottom: none; }
+
 @keyframes splat {
   from { transform: translateX(-50%) scale(0.2) rotate(-8deg); }
   to   { transform: translateX(-50%) scale(1) rotate(-8deg); }
