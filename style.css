@@ -579,11 +579,12 @@ body.rage .speech {
   box-shadow: none;
   filter: none;
   /* small rounded stub, softly shaded */
-  background: radial-gradient(ellipse 36% 40% at 50% 50%, #f6eed6 0%, #e6d6ad 55%, #c9b27c 82%, transparent 88%);
+  /* rooted in the gum: the ellipse starts under the gum line (upper teeth hang from the top) */
+  background: radial-gradient(ellipse 40% 58% at 50% 8%, #f6eed6 0%, #e6d6ad 55%, #c9b27c 84%, transparent 90%);
   border-radius: 40%;
 }
 .teeth-lower .tooth.laminate-fail {
-  background: radial-gradient(ellipse 36% 40% at 50% 50%, #f6eed6 0%, #e6d6ad 55%, #c9b27c 82%, transparent 88%);
+  background: radial-gradient(ellipse 40% 58% at 50% 92%, #f6eed6 0%, #e6d6ad 55%, #c9b27c 84%, transparent 90%);
   border-radius: 40%;
 }
 

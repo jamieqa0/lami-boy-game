@@ -69,7 +69,7 @@ tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) 
 
 - `state.locked === true` → 무시
 - 이미 클릭한 이빨 → 무시
-- 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(갈려서 작게 남은 원래 이) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 1700ms 후 fail 화면
+- 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(갈려서 작게 남은 원래 이) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 2500ms 후 fail 화면
 - 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing`(엿별 대사) → 950ms 후 기본 복귀
 - 3번째 안전 클릭 → 마지막 엿도 씹고(950ms) → `state-happy` → 1600ms에 success 화면
 

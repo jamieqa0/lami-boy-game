@@ -214,7 +214,7 @@ function onToothClick(index) {
       document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
       showScreen('fail');
       state.locked = false;
-    }, 2100); // let the rage play out
+    }, 2500); // let the rage play out (and the gap show a little longer)
   } else {
     // ── SAFE PATH ──
     const yeot = YEOTS[state.clicksLeft - 1];
