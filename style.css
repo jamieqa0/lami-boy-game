@@ -102,7 +102,14 @@ body.screen-fail    #screen-fail    { display: flex; }
   color: #7a6676;
   text-align: center;
 }
+.hint { line-height: 1.6; }
+.hint b { color: var(--ink); font-family: var(--display); font-weight: normal; font-size: 1.15rem; }
+
+/* rage reddens the jaw too */
+#mouth-panel { transition: background 0.3s; }
+body.rage #mouth-panel { background: #ff8f7a; }
 .rule b { color: var(--pink-dark); }
+.intro-text b { font-family: var(--display); font-weight: normal; font-size: 1.2rem; color: var(--pink-dark); }
 
 .result-title {
   font-family: var(--display);
@@ -190,7 +197,25 @@ button {
   margin-right: 0.25rem;
 }
 .chance { transition: opacity 0.3s, transform 0.3s; }
-.chance.used { opacity: 0.2; transform: scale(0.75) rotate(-20deg); filter: grayscale(1); }
+
+/* 가락엿: amber twisted stick drawn in CSS */
+.yeot {
+  display: inline-block;
+  width: 1.3em;
+  height: 0.42em;
+  margin: 0 0.1em;
+  vertical-align: middle;
+  border: 2px solid #6b4214;
+  border-radius: 0.21em;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.45) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, var(--y-light, #f6d38f) 0%, var(--y-base, var(--yeot)) 60%, var(--y-dark, #b97a26) 100%);
+  border-color: var(--y-dark, #6b4214);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(43, 29, 42, 0.5);
+  transform: rotate(-25deg);
+}
+.tag .yeot { font-size: 1.1rem; margin-right: 0.15em; }
+.chance.used { opacity: 0.2; transform: scale(0.75) rotate(-60deg); filter: grayscale(1); }
 
 /* ── Character SVG ── */
 .character-wrap { position: relative; }
@@ -204,7 +229,8 @@ button {
 .character .mouth-angry,
 .character .mouth-smirk,
 .character .blush,
-.character .vein { display: none; }
+.character .vein,
+.character .steam { display: none; }
 
 /* State: chewing */
 .character.state-chewing .mouth-default { display: none; }
@@ -219,6 +245,19 @@ button {
 .character.state-angry .mouth-default { display: none; }
 .character.state-angry .mouth-angry { display: block; }
 .character.state-angry .vein { display: block; }
+.character.state-angry .steam { display: block; }
+.character .face { transition: fill 0.3s; }
+.character.state-angry .face { fill: #ff8f7a; }
+
+/* rage: steam puffs rise from the head */
+.character .puff { transform-box: fill-box; transform-origin: center; }
+.character.state-angry .puff { animation: puff 0.6s ease-out infinite; }
+.character.state-angry .puff-r { animation-delay: 0.3s; }
+@keyframes puff {
+  0%   { transform: translateY(6px) scale(0.6); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(-14px) scale(1.2); opacity: 0; }
+}
 
 /* State: smirk */
 .character.state-smirk .brow-default { display: none; }
@@ -264,6 +303,37 @@ button {
   animation: pop-in 0.25s cubic-bezier(.2, 1.4, .4, 1);
 }
 .speech.bump { animation: none; }
+
+/* ── Rage explosion (laminate pulled out) ── */
+.rage-marks { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.rage-marks span {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0;
+}
+.rage-marks span:nth-child(1) { top: 12%; left: 2%; }
+.rage-marks span:nth-child(2) { top: 0;   right: 18%; }
+.rage-marks span:nth-child(3) { top: 45%; right: 0; }
+body.rage .rage-marks span { animation: rage-pop 0.45s ease-out infinite alternate; }
+body.rage .rage-marks span:nth-child(2) { animation-delay: 0.15s; }
+body.rage .rage-marks span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes rage-pop {
+  from { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1.3) rotate(15deg); opacity: 1; }
+}
+body.rage #screen-game { animation: quake 0.09s linear 10; }
+@keyframes quake {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-7px, 3px) rotate(-1deg); }
+  50%      { transform: translate(6px, -4px) rotate(1deg); }
+  75%      { transform: translate(-4px, -2px); }
+}
+body.rage .speech {
+  font-size: 1.5rem;
+  color: #fff;
+  background: var(--accent);
+  animation: rage-pop 0.2s ease-out infinite alternate;
+}
 
 /* ── Game screen: face cut below the nose + mouth panel as the jaw ── */
 #screen-game { gap: 1rem; }
@@ -325,14 +395,17 @@ button {
 /* ── Teeth ── */
 .tooth {
   --arc: 0px;
+  --tilt: 0deg;
+  --w: 1;
+  --h: 1;
   flex-shrink: 0;
-  width: calc((var(--jaw) - 58px) / 14);
-  height: calc((var(--jaw) - 58px) / 14 * 1.55);
+  width: calc((var(--jaw) - 50px) / 12 * var(--w));
+  height: calc((var(--jaw) - 50px) / 12 * 1.45 * var(--h));
   padding: 0;
   background: linear-gradient(180deg, #fff 0%, #fff 55%, #e9e4e0 100%);
   border: 2px solid #9c8f8f;
   border-radius: 4px 4px 9px 9px;
-  transform: translateY(var(--arc));
+  transform: translateY(var(--arc)) rotate(var(--tilt));
   transition: background 0.2s, filter 0.15s;
 }
 .teeth-lower .tooth {
@@ -343,21 +416,28 @@ button {
   filter: drop-shadow(0 0 4px #fff59d) brightness(1.04);
   border-color: var(--ink);
 }
-.tooth:active { transform: translateY(var(--arc)) scale(0.9); }
+.tooth:active { transform: translateY(var(--arc)) rotate(var(--tilt)) scale(0.9); }
+/* canines: pointy tip toward the other jaw */
+.teeth-upper .tooth.canine { border-radius: 4px 4px 50% 50% / 4px 4px 70% 70%; }
+.teeth-lower .tooth.canine { border-radius: 50% 50% 4px 4px / 70% 70% 4px 4px; }
 .tooth:focus-visible { outline: 3px solid var(--candy); outline-offset: 1px; }
 
 /* yeot stuck on a safe tooth */
 .tooth.clicked {
   cursor: default;
-  border-color: #8a5a17;
+  border-color: var(--y-dark, #8a5a17);
   background:
     radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px),
-    linear-gradient(180deg, #f2c26b, var(--yeot));
+    linear-gradient(180deg, var(--y-light, #f2c26b), var(--y-base, var(--yeot)));
 }
 
+/* pulled-out laminate: the slot becomes a gap in the gums */
 .tooth.laminate-fail {
-  background: var(--tooth-fail);
-  border-color: #cc0000;
+  cursor: default;
+  background: radial-gradient(ellipse at 50% 50%, #2a0509 30%, #4a0b12 100%);
+  border: 2px solid #3a070d;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  filter: none;
 }
 
 /* other laminates revealed after a fail */
@@ -372,20 +452,32 @@ button {
 
 /* Tooth shake on safe click (keeps the arc offset) */
 @keyframes shake {
-  0%, 100% { transform: translateY(var(--arc)) rotate(0deg); }
-  20%      { transform: translateY(var(--arc)) rotate(-8deg); }
-  40%      { transform: translateY(var(--arc)) rotate(8deg); }
-  60%      { transform: translateY(var(--arc)) rotate(-5deg); }
-  80%      { transform: translateY(var(--arc)) rotate(5deg); }
+  0%, 100% { transform: translateY(var(--arc)) rotate(var(--tilt)); }
+  20%      { transform: translateY(var(--arc)) rotate(calc(var(--tilt) - 8deg)); }
+  40%      { transform: translateY(var(--arc)) rotate(calc(var(--tilt) + 8deg)); }
+  60%      { transform: translateY(var(--arc)) rotate(calc(var(--tilt) - 5deg)); }
+  80%      { transform: translateY(var(--arc)) rotate(calc(var(--tilt) + 5deg)); }
 }
 .tooth.shaking { animation: shake 0.2s ease-in-out; }
 
-/* Laminate fly-out */
-@keyframes flyout {
-  0%   { transform: translateY(var(--arc)) scale(1) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(calc(var(--arc) - 120px)) scale(1.6) rotate(40deg); opacity: 0; }
+/* the tooth that flies away, with the yeot stuck to it */
+.flying-tooth {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  border: 2px solid #9c8f8f;
+  background: linear-gradient(180deg, #fff 0 45%, var(--y-base, var(--yeot)) 45% 100%);
+  animation: yank 0.75s cubic-bezier(.5, -0.4, .7, 1) forwards;
 }
-.tooth.laminate-fail { animation: flyout 0.45s ease-out forwards; position: relative; z-index: 5; }
+.teeth-lower .flying-tooth, .flying-tooth[aria-label^="아랫니"] {
+  background: linear-gradient(0deg, #fff 0 45%, var(--y-base, var(--yeot)) 45% 100%);
+}
+@keyframes yank {
+  0%   { transform: translateY(var(--arc)) rotate(var(--tilt)); }
+  15%  { transform: translateY(calc(var(--arc) + 3px)) rotate(-6deg); }
+  30%  { transform: translateY(calc(var(--arc) + 3px)) rotate(6deg); }
+  100% { transform: translateY(-220px) translateX(60px) scale(2) rotate(540deg); opacity: 0; }
+}
 
 /* Screen red flash on fail */
 @keyframes flash {

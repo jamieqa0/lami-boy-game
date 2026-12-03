@@ -42,9 +42,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 게임 화면의 SVG는 `viewBox="0 0 200 135"`로 코 아래를 잘라 얼굴 상반부만 보이고,
 그 아래 `#mouth-panel`(피부색 턱 + 빨간 입)이 seamless하게 이어짐. 폭은 CSS 변수 `--jaw` 기준.
 
-`buildMouthPanel()` — `.teeth-upper` / `.teeth-lower`에 각 14개 `<button class="tooth">` 생성 (index 0-13 위, 14-27 아래).
+`buildMouthPanel()` — `.teeth-upper` / `.teeth-lower`에 각 12개(`TOOTH_COUNT`) `<button class="tooth">` 생성 (index 0-11 위, 12-23 아래).
+사람 이처럼 들쭉날쭉: 매 판 랜덤 `--tilt`(기울기)·`--h`(길이)·`--arc` 흔들림, 위치별 `--w`(`TOOTH_WIDTHS`, 앞니가 큼), 송곳니(`CANINES`)는 `.canine`으로 뾰족.
 flex 배치 + `--arc` CSS 변수(`translateY`)로 호형 표현 — 가운데가 `ARC_DEPTH`px만큼 돌출.
-shake/flyout 키프레임도 `--arc`를 유지해야 이빨이 튀지 않음.
+tooth의 모든 transform(기본/:active/shake/yank)은 `translateY(var(--arc)) rotate(var(--tilt))`를 유지해야 이빨이 튀지 않음.
 `setCharacterState()`가 `#mouth-panel[data-state]`도 갱신 → chewing 시 chomp, angry 시 rage 애니메이션.
 
 ### 게임 상태 (`state` 객체)
@@ -62,7 +63,7 @@ shake/flyout 키프레임도 `--arc`를 유지해야 이빨이 튀지 않음.
 
 - `state.locked === true` → 무시
 - 이미 클릭한 이빨 → 무시
-- 라미네이트 이빨 클릭 → `laminate-fail` 클래스 + fly-out 애니메이션 + 나머지 라미네이트에 `laminate-reveal`(점선 표시) + `state-angry` + 빨간 flash → 1100ms 후 fail 화면
+- 라미네이트 이빨 클릭 → `pullTooth()`: 엿 붙은 복제 이빨(`.flying-tooth`)이 날아가고 원래 자리는 `laminate-fail`(빈 잇몸 구멍) + 나머지 라미네이트 `laminate-reveal` + `state-angry` + `body.rage`(얼굴·턱 빨개짐, 김, 💢, 화면 흔들림) + 빨간 flash → 1700ms 후 fail 화면
 - 안전한 이빨 클릭 → `clicked` 클래스 + shake 애니메이션 + `state-chewing` → 600ms 후 기본 복귀
 - 3번째 안전 클릭 → shake + 즉시 `state-smirk` → 400ms 후 success 화면
 
@@ -71,6 +72,11 @@ shake/flyout 키프레임도 `--arc`를 유지해야 이빨이 튀지 않음.
 모두 CSS `@keyframes`. JS에서 클래스 추가로 트리거, `animationend` 이벤트로 클래스 제거.
 - `void btn.offsetWidth` — reflow 강제로 같은 애니메이션 재트리거 시 필요
 - `state.locked` — 애니메이션이 완전히 끝날 때까지 클릭 차단
+
+### 엿 3종
+
+`YEOTS` — 쌀엿/고구마엿/호박엿. HUD 오른쪽부터 소모(`YEOTS[state.clicksLeft - 1]`가 다음 엿).
+`paintYeot(el, yeot)`가 `--y-light/--y-base/--y-dark` CSS 변수를 심어 HUD 막대·붙은 이빨·날아가는 이빨 색을 정함.
 
 ### 효과음 (`sound.js`)
 

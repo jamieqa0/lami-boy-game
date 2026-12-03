@@ -7,9 +7,21 @@ const state = {
 };
 
 // ── Constants ──
-const TOOTH_COUNT = 14;  // per row
+const TOOTH_COUNT = 12;  // per row
+// width factor per position: big front teeth in the middle, small molars at the ends (sums to 12)
+const TOOTH_WIDTHS = [0.82, 0.88, 0.92, 1.0, 1.08, 1.3, 1.3, 1.08, 1.0, 0.92, 0.88, 0.82];
+const CANINES = [3, 8]; // pointy teeth
 const LAMINATE_COUNT = 3;
 const ARC_DEPTH = 8;     // px, how far the middle teeth stick out
+// the 3 yeots, used right → left in the HUD
+const YEOTS = [
+  { name: '쌀엿',    light: '#fffaf0', base: '#ecdcb8', dark: '#b9a271',
+    lines: ['쌀엿이네... 담백하네', '이건 그냥 쌀엿이잖아'] },
+  { name: '고구마엿', light: '#d6aee3', base: '#9a62b5', dark: '#5e3a72',
+    lines: ['고구마엿? 달긴 하네...', '보라색 엿은 처음 봐'] },
+  { name: '호박엿',   light: '#ffe08a', base: '#f5a524', dark: '#b8690d',
+    lines: ['울릉도 호박엿이야?', '호박엿... 끈적해'] },
+];
 const SUCCESS_TEXTS = [
   '...운 좋은 줄 알아',
   '흥. 다음엔 없어',
@@ -19,7 +31,7 @@ const SUCCESS_TEXTS = [
 const SPEECH = {
   idle:    ['...뭘 봐', '왜 자꾸 쳐다봐', '...뭐'],
   chewing: ['우물우물...', '...끈적해', '이거 엿이야?', '쩝쩝'],
-  angry:   ['야!!!!!', '내 이!!!'],
+  angry:   ['야!!!!!!!', '내 이!!!!', '으아아악!!!', '이게 얼마짜린데!!!'],
   smirk:   ['흥.', '이게 다야?'],
 };
 const FAIL_TEXTS = [
@@ -50,8 +62,14 @@ function buildMouthPanel() {
       btn.dataset.index = index;
       btn.setAttribute('aria-label', `${row === 0 ? '윗니' : '아랫니'} ${i + 1}번`);
       // upper teeth: middle hangs lower / lower teeth: middle rises higher
-      const offset = arcOffset(i) * (row === 0 ? 1 : -1);
+      // human teeth are a bit crooked: random tilt, length and height per game
+      const jitter = Math.round((Math.random() - 0.5) * 4);
+      const offset = (arcOffset(i) + jitter) * (row === 0 ? 1 : -1);
       btn.style.setProperty('--arc', `${offset}px`);
+      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 10).toFixed(1)}deg`);
+      btn.style.setProperty('--w', TOOTH_WIDTHS[i]);
+      btn.style.setProperty('--h', (0.86 + Math.random() * 0.22).toFixed(2));
+      if (CANINES.includes(i)) btn.classList.add('canine');
       btn.addEventListener('click', () => onToothClick(index));
       rowEl.appendChild(btn);
     }
@@ -60,7 +78,7 @@ function buildMouthPanel() {
 
 // ── Screen Switching ──
 function showScreen(name) {
-  document.body.className = `screen-${name}`;
+  document.body.className = `screen-${name}`; // also clears .rage
 }
 
 // ── Character State ──
@@ -87,7 +105,17 @@ function updateHud() {
   document.querySelectorAll('.chance').forEach((el, i) => {
     el.classList.toggle('used', i >= state.clicksLeft);
   });
+  const next = YEOTS[state.clicksLeft - 1];
+  document.getElementById('next-yeot').textContent = next ? `다음: ${next.name}` : '엿 소진';
 }
+
+// ── Yeot colors as CSS variables ──
+function paintYeot(el, yeot) {
+  el.style.setProperty('--y-light', yeot.light);
+  el.style.setProperty('--y-base', yeot.base);
+  el.style.setProperty('--y-dark', yeot.dark);
+}
+document.querySelectorAll('.chance').forEach((el, i) => paintYeot(el, YEOTS[i]));
 
 // ── Random text helper ──
 function randomFrom(arr) {
@@ -141,12 +169,15 @@ function onToothClick(index) {
 
   if (state.laminateSet.has(index)) {
     // ── FAIL PATH ──
-    btn.classList.add('laminate-fail');
+    // the yeot sticks to the laminate and pulls the tooth out, leaving a gap
+    paintYeot(btn, YEOTS[state.clicksLeft - 1]);
+    pullTooth(btn);
     // show where the other laminates were
     state.laminateSet.forEach(i => {
       if (i !== index) document.querySelector(`.tooth[data-index="${i}"]`).classList.add('laminate-reveal');
     });
     setCharacterState('angry');
+    document.body.classList.add('rage');
     sfx.pop();
     sfx.fail();
     flashScreen();
@@ -154,9 +185,11 @@ function onToothClick(index) {
       document.getElementById('fail-text').textContent = randomFrom(FAIL_TEXTS);
       showScreen('fail');
       state.locked = false;
-    }, 1100);
+    }, 1700); // let the rage play out
   } else {
     // ── SAFE PATH ──
+    const yeot = YEOTS[state.clicksLeft - 1];
+    paintYeot(btn, yeot);
     btn.classList.add('clicked');
     state.clicksLeft -= 1;
     updateHud();
@@ -173,6 +206,7 @@ function onToothClick(index) {
       }, 400);
     } else {
       setCharacterState('chewing');
+      setSpeech(randomFrom(yeot.lines));
       sfx.chew();
       setTimeout(() => {
         setCharacterState(null);
@@ -196,6 +230,23 @@ function shakeBtn(btn) {
   void btn.offsetWidth; // force reflow to restart animation
   btn.classList.add('shaking');
   btn.addEventListener('animationend', () => btn.classList.remove('shaking'), { once: true });
+}
+
+// clone the tooth, fly the clone away with the yeot on it, and turn the slot into a gap
+function pullTooth(btn) {
+  const rect = btn.getBoundingClientRect();
+  const flying = btn.cloneNode(false);
+  flying.className = `${btn.className} flying-tooth`;
+  flying.removeAttribute('data-index');
+  flying.setAttribute('aria-hidden', 'true');
+  flying.tabIndex = -1;
+  Object.assign(flying.style, {
+    left: `${rect.left}px`, top: `${rect.top}px`,
+    width: `${rect.width}px`, height: `${rect.height}px`,
+  });
+  document.body.appendChild(flying);
+  flying.addEventListener('animationend', () => flying.remove(), { once: true });
+  btn.classList.add('laminate-fail');
 }
 
 function flashScreen() {
