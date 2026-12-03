@@ -82,8 +82,8 @@ const VOICE_LINES = {
       "text": "정산해."
     },
     {
-      "src": "voice/95ccd9cb62.mp3",
-      "text": "내 120만 원!"
+      "src": "voice/b6d7e79907.mp3",
+      "text": "어이구 내 돈!"
     }
   ]
 };
