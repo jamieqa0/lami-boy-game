@@ -264,6 +264,9 @@ button {
   50%      { transform: translate(1px, -1px); }
 }
 .character .face { transition: fill 0.3s; }
+/* eyelids are drawn in skin color, so they follow the face color */
+.character .lid { fill: #ffe0b2; transition: fill 0.3s; }
+.character.state-angry .lid { fill: #ff8f7a; }
 .character.state-angry .face { fill: #ff8f7a; }
 
 /* rage: steam puffs rise from the head */
@@ -714,3 +717,60 @@ body.rage .speech {
   65%      { transform: translateY(calc(var(--arc) - 5px)) rotate(calc(var(--tilt) + 4deg)); }
 }
 
+
+/* ── Fail screen: manga focus lines, trembling face, laminate flying at you ── */
+.fail-stage { isolation: isolate; }
+.fail-stage::before {
+  content: '';
+  position: absolute;
+  inset: -70px -110px;
+  z-index: -1;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(214, 40, 40, 0.75) 0deg 1.6deg, transparent 1.6deg 6deg);
+  -webkit-mask: radial-gradient(ellipse at 50% 50%, transparent 0 28%, #000 40%, #000 58%, transparent 70%);
+          mask: radial-gradient(ellipse at 50% 50%, transparent 0 28%, #000 40%, #000 58%, transparent 70%);
+  animation: focus-flicker 0.24s steps(2) infinite;
+}
+@keyframes focus-flicker {
+  from { transform: rotate(0deg) scale(1); }
+  to   { transform: rotate(3deg) scale(1.04); }
+}
+#screen-fail .result-title,
+#screen-fail .result-sub,
+#screen-fail .result-text,
+#screen-fail .btn-replay { position: relative; z-index: 1; }
+
+#screen-fail .character { animation: tremble-big 0.07s linear infinite; }
+@keyframes tremble-big {
+  0%   { transform: translate(-3px, 1px) scale(1.04); }
+  25%  { transform: translate(3px, -2px) scale(1.04) rotate(1deg); }
+  50%  { transform: translate(-2px, -1px) scale(1.04) rotate(-1deg); }
+  75%  { transform: translate(2px, 2px) scale(1.04); }
+  100% { transform: translate(-3px, 1px) scale(1.04); }
+}
+
+.fly-at-you {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  z-index: 2;
+  width: 26px;
+  height: 34px;
+  margin-left: -13px;
+  opacity: 0;
+  animation: fly-at-you 1.8s cubic-bezier(.4, 0, .9, .6) 0.25s infinite;
+  pointer-events: none;
+}
+.fly-at-you .shell {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #e4dde0 0%, #fff 28%, #fff 62%, #e8e2e4 100%);
+  border: 1.5px solid #bdb2b4;
+  border-radius: 3px 3px 9px 9px;
+}
+.fly-at-you .yeot-blob { bottom: 6%; animation: none; }
+@keyframes fly-at-you {
+  0%   { transform: scale(0.4) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  70%  { transform: translateY(30px) scale(4) rotate(200deg); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(50px) scale(6) rotate(260deg); opacity: 0; filter: blur(3px); }
+}

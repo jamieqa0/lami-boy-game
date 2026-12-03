@@ -193,6 +193,7 @@ function onToothClick(index) {
     // ── FAIL PATH ──
     // the yeot sticks to the laminate, holds for a beat, then rips the shell off with it
     stickYeot(btn, YEOTS[state.clicksLeft - 1]);
+    paintYeot(document.querySelector('#fly-at-you .yeot-blob'), YEOTS[state.clicksLeft - 1]); // flies at the player on the fail screen
     btn.classList.add('stuck');
     setSpeech('...어? 뭔가 쑥 빠지는 느낌이...');
     setTimeout(() => {

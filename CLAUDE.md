@@ -34,6 +34,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `setCharacterState(stateName)` — 모든 `.character` 엘리먼트에 동시 적용
 
+눈은 모든 표정이 **같은 아몬드 눈**(흰자 ellipse + 눈동자)이고, 피부색 눈꺼풀 `.lid`의 위치로 감정을 표현 (평소: 윗눈꺼풀 반쯤 / 화남: 안쪽으로 사선 / 기쁨: 아랫눈꺼풀이 올라온 반달). `.lid`는 CSS로 얼굴색을 따라감. 새 표정도 이 구조를 지킬 것.
+실패 화면: `.fail-stage::before` 빨간 집중선 + 얼굴 `tremble-big` + `#fly-at-you`(엿 붙은 라미네이트가 화면 앞으로 날아옴, 실패 때 그 엿 색으로 칠함).
+
 주의:
 - SVG 클래스는 `setAttribute('class', ...)`로 바꿀 것. SVG의 `el.className = ...` 대입은 무시돼 표정이 안 바뀜.
 - 표정 레이어에 인라인 `style="display:none"`을 넣지 말 것. 기본 숨김은 CSS가 하고, 인라인 스타일은 `.state-*` 규칙보다 우선해 레이어가 안 켜짐.
