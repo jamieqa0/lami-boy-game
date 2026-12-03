@@ -10,7 +10,7 @@ import asyncio, hashlib, json, os, sys
 import edge_tts
 
 GAME = sys.argv[1]
-VOICE_NAME = 'ko-KR-HyunsuMultilingualNeural'
+VOICE_NAME = 'ko-KR-InJoonNeural'
 OUT = os.path.join(GAME, 'voice')
 
 PROSODY = {  # normal pitch, flat delivery (무뚝뚝)
