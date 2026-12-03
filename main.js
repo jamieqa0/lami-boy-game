@@ -61,6 +61,9 @@ function buildMouthPanel() {
     document.querySelector('.teeth-upper'),
     document.querySelector('.teeth-lower'),
   ];
+  // 1-2 crowded teeth per row (never the very ends)
+  const pick = () => 1 + Math.floor(Math.random() * (TOOTH_COUNT - 2));
+  const crowded = [0, 1].map(() => (Math.random() < 0.5 ? [pick()] : [pick(), pick()]));
   rows.forEach((rowEl, row) => {
     rowEl.innerHTML = '';
     for (let i = 0; i < TOOTH_COUNT; i++) {
@@ -71,12 +74,14 @@ function buildMouthPanel() {
       btn.setAttribute('aria-label', `${row === 0 ? '윗니' : '아랫니'} ${i + 1}번`);
       // upper teeth: ∩ curve (ends drop) / lower teeth: ∪ curve (ends rise)
       // human teeth are a bit crooked: random tilt, length and height per game
-      const jitter = Math.round((Math.random() - 0.5) * 2);
+      const jitter = Math.round((Math.random() - 0.5) * 6);
       const offset = (arcOffset(i) + jitter) * (row === 0 ? 1 : -1);
       btn.style.setProperty('--arc', `${offset}px`);
-      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 6).toFixed(1)}deg`);
+      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 16).toFixed(1)}deg`);
       btn.style.setProperty('--w', TOOTH_WIDTHS[i]);
-      btn.style.setProperty('--h', (0.9 + Math.random() * 0.14).toFixed(2));
+      btn.style.setProperty('--h', (0.8 + Math.random() * 0.35).toFixed(2));
+      if (Math.random() < 0.25) btn.classList.add('ivory');                  // slightly yellow tooth
+      if (crowded[row].includes(i)) btn.classList.add('crowded');           // snaggletooth overlapping its neighbors
       if (CANINES.includes(i)) btn.classList.add('canine');
       btn.addEventListener('click', () => onToothClick(index));
       rowEl.appendChild(btn);

@@ -381,7 +381,9 @@ body.rage #screen-game { animation: quake 0.09s linear 10; }
   75%      { transform: translate(-4px, -2px); }
 }
 body.rage .speech {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  max-width: 8em;
+  right: 0;
   color: #fff;
   background: var(--accent);
   animation: rage-pop 0.2s ease-out infinite alternate;
@@ -417,11 +419,11 @@ body.rage .speech {
   justify-content: space-between;
   min-height: calc((var(--jaw) - 48px) / 12 * 1.45 * 2 + 64px);
   margin: 0 4px;
-  border: 3px solid #333;
+  border: 2px solid #c25b6b;
   border-radius: 50% / 46%;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 45%, #3a0710 0%, #6e0f1c 55%, var(--mouth) 100%);
-  box-shadow: 0 0 0 4px #e58e8e; /* lips */
+  box-shadow: 0 0 0 5px #e58e8e, 0 0 0 8px #333; /* lips + outline */
 }
 .tongue {
   position: absolute;
@@ -449,8 +451,8 @@ body.rage .speech {
   justify-content: center;
   padding: 0 6px;
 }
-.teeth-upper { align-items: flex-start; padding-top: 10px; }
-.teeth-lower { align-items: flex-end; padding-bottom: 10px; }
+.teeth-upper { align-items: flex-start; padding-top: 12px; }
+.teeth-lower { align-items: flex-end; padding-bottom: 12px; }
 
 /* each tooth carries its own bit of gum so the gum line follows the curve */
 .tooth { position: relative; }
@@ -459,13 +461,23 @@ body.rage .speech {
   position: absolute;
   left: -1px;
   right: -1px;
-  height: 12px;
+  height: 48px; /* tall enough to always reach the lips; the oval clips it */
   background: #e87d8e;
   z-index: -1;
 }
 .teeth-upper .tooth::before { bottom: 70%; border-radius: 0 0 40% 40%; }
 .teeth-lower .tooth::before { top: 70%; border-radius: 40% 40% 0 0; }
 .flying-tooth::before { display: none; }
+
+/* crooked teeth */
+.tooth.ivory:not(.clicked):not(.laminate-fail) {
+  background: linear-gradient(180deg, #fffaf0 0%, #fbf1d9 60%, #eadcb8 100%);
+}
+.tooth.crowded {
+  z-index: 2;
+  margin: 0 -4px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
 
 /* chewing (저작운동): the lower jaw closes and opens with a little side grind */
 #mouth-panel { transform-origin: 50% 0; }
@@ -540,14 +552,13 @@ body.rage .speech {
   border-color: transparent;
   box-shadow: none;
   filter: none;
-  background:
-    linear-gradient(180deg, #efe4c6, #d4c194) center top / 58% 52% no-repeat;
-  border-radius: 3px 3px 40% 40%;
+  /* small rounded stub, softly shaded */
+  background: radial-gradient(ellipse 36% 40% at 50% 50%, #f6eed6 0%, #e6d6ad 55%, #c9b27c 82%, transparent 88%);
+  border-radius: 40%;
 }
 .teeth-lower .tooth.laminate-fail {
-  background:
-    linear-gradient(0deg, #efe4c6, #d4c194) center bottom / 58% 52% no-repeat;
-  border-radius: 40% 40% 3px 3px;
+  background: radial-gradient(ellipse 36% 40% at 50% 50%, #f6eed6 0%, #e6d6ad 55%, #c9b27c 82%, transparent 88%);
+  border-radius: 40%;
 }
 
 /* other laminates revealed after a fail */
