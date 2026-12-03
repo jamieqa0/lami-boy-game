@@ -34,16 +34,8 @@ const VOICE_LINES = {
   ],
   "puzzled": [
     {
-      "src": "voice/d915d15427.mp3",
-      "text": "어?"
-    },
-    {
-      "src": "voice/931431998a.mp3",
-      "text": "어어?"
-    },
-    {
-      "src": "voice/bae077be1e.mp3",
-      "text": "잠깐만."
+      "src": "voice/3f9e65cfa8.mp3",
+      "text": "으응?"
     }
   ],
   "rage": [
