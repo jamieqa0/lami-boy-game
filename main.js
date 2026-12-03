@@ -104,10 +104,12 @@ function showScreen(name) {
 }
 
 // ── Character State ──
+const VARIANT_STATES = ['angry', 'happy']; // these have 3 random looks each
+
 function setCharacterState(stateName) {
-  document.querySelectorAll('.character').forEach(el => {
-    el.setAttribute('class', stateName ? `character state-${stateName}` : 'character');
-  });
+  let cls = stateName ? `character state-${stateName}` : 'character';
+  if (VARIANT_STATES.includes(stateName)) cls += ` v-${1 + Math.floor(Math.random() * 3)}`;
+  document.querySelectorAll('.character').forEach(el => el.setAttribute('class', cls));
   document.getElementById('mouth-panel').dataset.state = stateName || '';
   setSpeech(randomFrom(SPEECH[stateName || 'idle']));
 }
