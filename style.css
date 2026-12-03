@@ -713,3 +713,4 @@ body.rage .speech {
   30%      { transform: translateY(calc(var(--arc) - 3px)) rotate(calc(var(--tilt) - 4deg)); }
   65%      { transform: translateY(calc(var(--arc) - 5px)) rotate(calc(var(--tilt) + 4deg)); }
 }
+
