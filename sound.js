@@ -277,9 +277,12 @@ const sfx = (() => {
     }
     return clipCache[src];
   }
+  const LEAD_SILENCE = 0.25; // the TTS clips start with ~0.3s of silence; skip most of it
+  let clipEl = null;         // <audio> fallback (file:// blocks fetch, but <audio> still plays)
   function stopVoice() {
     clipToken++;
     if (clipSource) { try { clipSource.stop(); } catch (e) { /* already stopped */ } clipSource = null; }
+    if (clipEl) { clipEl.pause(); clipEl = null; }
   }
   function voice(mood) {
     if (muted || typeof VOICE_LINES === 'undefined' || !VOICE_LINES[mood]) return;
@@ -293,9 +296,16 @@ const sfx = (() => {
       s.buffer = buf;
       s.connect(c.destination);
       s.onended = () => { s.disconnect(); if (clipSource === s) clipSource = null; };
-      s.start();
+      s.start(0, LEAD_SILENCE);
       clipSource = s;
-    }).catch(() => { /* no clip (e.g. opened from file://): stay silent rather than use a female system voice */ });
+    }).catch(() => {
+      // fetch failed (e.g. opened from file://): play it as a plain <audio> instead
+      if (my !== clipToken || muted) return;
+      const a = new Audio(pick.src);
+      a.currentTime = LEAD_SILENCE;
+      a.play().catch(() => {});
+      clipEl = a;
+    });
   }
   // warm the cache (call from a click so the AudioContext exists)
   function preloadVoices() {
