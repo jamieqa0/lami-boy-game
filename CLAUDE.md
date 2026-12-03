@@ -34,7 +34,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `setCharacterState(stateName)` — 모든 `.character` 엘리먼트에 동시 적용
 
-눈은 모든 표정이 **같은 아몬드 눈**(흰자 ellipse + 눈동자)이고, 피부색 눈꺼풀 `.lid`의 위치로 감정을 표현 (평소: 윗눈꺼풀 반쯤 / 화남: 안쪽으로 사선 / 기쁨: 아랫눈꺼풀이 올라온 반달). `.lid`는 CSS로 얼굴색을 따라감. 새 표정도 이 구조를 지킬 것.
+눈은 모든 표정이 **같은 아몬드 눈**(흰자 ellipse + 눈동자)이고, 피부색 눈꺼풀 `.lid`의 위치로 감정을 표현 (평소: 윗눈꺼풀 반쯤 / 화남: 안쪽으로 사선 / 기쁨: 눈꺼풀 없이 맑게 뜬 눈 + 큰 눈동자 반짝이 (반달눈은 음흉해 보여서 쓰지 않음)). `.lid`는 CSS로 얼굴색을 따라감. 새 표정도 이 구조를 지킬 것.
 실패 화면: `.fail-stage::before` 빨간 집중선 + 얼굴 `tremble-big` + `#fly-at-you`(엿 붙은 라미네이트가 화면 앞으로 날아옴, 실패 때 그 엿 색으로 칠함).
 
 주의:
