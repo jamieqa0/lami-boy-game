@@ -550,21 +550,7 @@ body.rage .speech {
 .teeth-lower .tooth.t-molar { border-radius: 30% 30% 3px 3px / 25% 25% 3px 3px; }
 .tooth.t-molar:not(.clicked):not(.laminate-fail),
 .tooth.t-premolar:not(.clicked):not(.laminate-fail) { filter: brightness(0.9); }
-.tooth.t-molar::after,
-.tooth.t-premolar::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 0;
-  height: 30%;
-  border-left: 1.5px solid rgba(90, 70, 60, 0.35);
-}
-.tooth.t-molar::after { box-shadow: -5px 0 0 -0.5px rgba(90, 70, 60, 0.0); }
-.teeth-upper .tooth.t-molar::after,
-.teeth-upper .tooth.t-premolar::after { bottom: 0; }
-.teeth-lower .tooth.t-molar::after,
-.teeth-lower .tooth.t-premolar::after { top: 0; }
-.tooth.laminate-fail::after { display: none; }
+
 .tooth:focus-visible { outline: 3px solid var(--candy); outline-offset: 1px; }
 
 /* yeot stuck on a safe tooth */
@@ -651,3 +637,48 @@ body.rage .speech {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ── Cute sticker style for the mouth (overrides the realistic look) ── */
+/* subtle 3D: rounded side shading + a soft shadow at the biting edge + a small gloss */
+.tooth {
+  background: linear-gradient(90deg, #e4dde0 0%, #fff 28%, #fff 62%, #e8e2e4 100%);
+  border: 1.5px solid #d2c7c9;
+  box-shadow: inset 0 -3px 3px -1px rgba(120, 90, 100, 0.18);
+}
+.teeth-lower .tooth:not(.clicked) {
+  background: linear-gradient(90deg, #e4dde0 0%, #fff 28%, #fff 62%, #e8e2e4 100%);
+}
+.teeth-lower .tooth {
+  box-shadow: inset 0 3px 3px -1px rgba(120, 90, 100, 0.18);
+}
+.tooth::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  width: 22%;
+  height: 26%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.9);
+  transform: rotate(-12deg);
+}
+.teeth-upper .tooth::after { top: 38%; }
+.teeth-lower .tooth::after { top: 24%; }
+.tooth.laminate-fail::after,
+.flying-tooth::after { display: none; }
+.tooth::before { left: -4px; right: -4px; background: #f7a9b6; border-radius: 0 !important; } /* smooth gum band, overlapping so no seams */
+.tooth.t-molar:not(.clicked):not(.laminate-fail),
+.tooth.t-premolar:not(.clicked):not(.laminate-fail) { filter: none; }
+.tooth.crowded { margin: 0 -2px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+/* soft rounded shapes */
+.teeth-upper .tooth.t-central  { border-radius: 3px 3px 8px 8px; }
+.teeth-lower .tooth.t-central  { border-radius: 8px 8px 3px 3px; }
+.teeth-upper .tooth.t-lateral  { border-radius: 3px 3px 10px 10px; }
+.teeth-lower .tooth.t-lateral  { border-radius: 10px 10px 3px 3px; }
+.teeth-upper .tooth.t-canine   { border-radius: 3px 3px 50% 50% / 3px 3px 55% 55%; }
+.teeth-lower .tooth.t-canine   { border-radius: 50% 50% 3px 3px / 55% 55% 3px 3px; }
+.teeth-upper .tooth.t-premolar,
+.teeth-upper .tooth.t-molar    { border-radius: 3px 3px 12px 12px; }
+.teeth-lower .tooth.t-premolar,
+.teeth-lower .tooth.t-molar    { border-radius: 12px 12px 3px 3px; }
+.mouth-hole { background: radial-gradient(ellipse at 50% 45%, #5a1020 0%, #8e1d2e 60%, #b0283a 100%); }

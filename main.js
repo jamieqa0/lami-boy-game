@@ -14,8 +14,8 @@ const SIDE_TYPES = ['central', 'lateral', 'canine', 'premolar', 'premolar', 'mol
 const TOOTH_TYPES = [...SIDE_TYPES].reverse().concat(SIDE_TYPES);
 // width / length factors per type; lower incisors are narrower than upper ones
 const TOOTH_SHAPE = {
-  upper: { central: [1.3, 1.1], lateral: [0.92, 1.0], canine: [0.95, 1.15], premolar: [0.88, 0.85], molar: [1.12, 0.72] },
-  lower: { central: [0.82, 1.0], lateral: [0.88, 1.0], canine: [0.95, 1.15], premolar: [0.95, 0.85], molar: [1.25, 0.72] },
+  upper: { central: [1.25, 1.1], lateral: [0.95, 1.0], canine: [0.95, 1.08], premolar: [0.92, 0.9], molar: [1.05, 0.82] },
+  lower: { central: [0.9, 1.0], lateral: [0.92, 1.0], canine: [0.95, 1.08], premolar: [0.98, 0.9], molar: [1.15, 0.82] },
 };
 const LAMINATE_COUNT = 3;
 const ARC_DEPTH = 16;     // px, how far the middle teeth stick out
@@ -69,7 +69,7 @@ function buildMouthPanel() {
   ];
   // 1-2 crowded teeth per row (never the very ends)
   const pick = () => 1 + Math.floor(Math.random() * (TOOTH_COUNT - 2));
-  const crowded = [0, 1].map(() => (Math.random() < 0.5 ? [pick()] : [pick(), pick()]));
+  const crowded = [0, 1].map(() => (Math.random() < 0.5 ? [pick()] : []));
   rows.forEach((rowEl, row) => {
     rowEl.innerHTML = '';
     for (let i = 0; i < TOOTH_COUNT; i++) {
@@ -80,16 +80,15 @@ function buildMouthPanel() {
       btn.setAttribute('aria-label', `${row === 0 ? '윗니' : '아랫니'} ${i + 1}번`);
       // upper teeth: ∩ curve (ends drop) / lower teeth: ∪ curve (ends rise)
       // human teeth are a bit crooked: random tilt, length and height per game
-      const jitter = Math.round((Math.random() - 0.5) * 6);
+      const jitter = Math.round((Math.random() - 0.5) * 3);
       const offset = (arcOffset(i) + jitter) * (row === 0 ? 1 : -1);
       btn.style.setProperty('--arc', `${offset}px`);
-      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 16).toFixed(1)}deg`);
+      btn.style.setProperty('--tilt', `${((Math.random() - 0.5) * 7).toFixed(1)}deg`);
       const type = TOOTH_TYPES[i];
       const [w, h] = TOOTH_SHAPE[row === 0 ? 'upper' : 'lower'][type];
       btn.classList.add(`t-${type}`);
       btn.style.setProperty('--w', w);
-      btn.style.setProperty('--h', (h * (0.85 + Math.random() * 0.25)).toFixed(2));
-      if (Math.random() < 0.25) btn.classList.add('ivory');                  // slightly yellow tooth
+      btn.style.setProperty('--h', (h * (0.93 + Math.random() * 0.12)).toFixed(2));
       if (crowded[row].includes(i)) btn.classList.add('crowded');           // snaggletooth overlapping its neighbors
       btn.addEventListener('click', () => onToothClick(index));
       rowEl.appendChild(btn);
