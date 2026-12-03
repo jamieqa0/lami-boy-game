@@ -16,20 +16,16 @@ const VOICE_LINES = {
   ],
   "chew": [
     {
-      "src": "voice/d648ab4b42.mp3",
-      "text": "음."
+      "src": "voice/7d1dfaa013.mp3",
+      "text": "냠냠."
     },
     {
       "src": "voice/739a263367.mp3",
       "text": "쩝쩝."
     },
     {
-      "src": "voice/a51d18846f.mp3",
-      "text": "흠, 달다."
-    },
-    {
-      "src": "voice/05b4516e05.mp3",
-      "text": "오, 괜찮네."
+      "src": "voice/db9ca1d238.mp3",
+      "text": "얌냠냠."
     }
   ],
   "puzzled": [
